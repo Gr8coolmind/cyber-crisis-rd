@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-11-24T22:41:59.393Z",
+  "paths": 711,
+  "distribution": {
+    "success": 3,
+    "partial": 142,
+    "critical": 566
+  },
+  "runs": [
+    {
+      "expected": "success",
+      "ids": [
+        "isolate",
+        "scope-local",
+        "capture",
+        "contain-all",
+        "verify",
+        "eradicate-full",
+        "restore"
+      ],
+      "score": 89.5,
+      "metrics": {
+        "propagation": 0,
+        "impact": 30,
+        "evidence": 100
+      },
+      "decisions": 7,
+      "affected": [
+        "PC-FIN-01"
+      ]
+    },
+    {
+      "expected": "partial",
+      "ids": [
+        "isolate",
+        "scope-local",
+        "logs",
+        "contain-all",
+        "protect",
+        "eradicate-full",
+        "defer"
+      ],
+      "score": 78.25,
+      "metrics": {
+        "propagation": 0,
+        "impact": 55,
+        "evidence": 90
+      },
+      "decisions": 7,
+      "affected": [
+        "PC-FIN-01"
+      ]
+    },
+    {
+      "expected": "critical",
+      "ids": [
+        "delay",
+        "local-spread",
+        "wipe",
+        "monitor",
+        "online",
+        "clean",
+        "unsafe"
+      ],
+      "score": 7.5,
+      "metrics": {
+        "propagation": 100,
+        "impact": 100,
+        "evidence": 30
+      },
+      "decisions": 7,
+      "affected": [
+        "PC-FIN-01",
+        "PC-FIN-02",
+        "SRV-FILES",
+        "PC-ADM-01",
+        "SRV-APP",
+        "SRV-BACKUP"
+      ]
+    }
+  ]
+}

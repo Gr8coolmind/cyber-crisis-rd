@@ -1,0 +1,71 @@
+# 04. Informe de pruebas
+
+Fecha: 24 de noviembre de 2026. Ejecutor: agente de programación, en Windows, Node 24.20.0, npm 11.19.0. No se atribuyen estas ejecuciones a integrantes del grupo.
+
+Resultado final registrado: **30/30 pruebas aprobadas, 0 fallos**.
+
+## Evidencia reproducible
+
+- `verification/vitest.json`: reporte máquina de la última ejecución de Vitest. Consultar sus contadores y resultados, no inferir éxito por la existencia del archivo.
+- `verification/routes.json`: recorridos y métricas calculados por el motor.
+- `../output/pdf/Cyber-Crisis-RD-INC-2026-001.pdf`: informe generado por la ruta automatizada de referencia.
+- Compilación ejecutada con `npm.cmd run build`: TypeScript sin errores y Vite completado. Se observaron advertencias de anotaciones de comentarios en Zod; Rollup elimina esas anotaciones y termina correctamente.
+
+```powershell
+npm.cmd test -- --reporter=json --outputFile=docs/verification/vitest.json
+npm.cmd run build
+npm.cmd run preview -- --port 4173
+```
+
+## Cobertura funcional
+
+| Área | Verificación |
+|---|---|
+| Escenario | Carga, doce evidencias, nueve activos, valores iniciales y rechazo de JSON inválido |
+| Referencias | Situación inexistente, final prematuro, flags y operadores incompatibles |
+| Motor | Límites, ramas, efectos de activos, ausencia de mutación, registro before/after |
+| Evidencia | Desbloqueo y pérdida permanente de EV-006 tras reinicio |
+| Transiciones | Alternativas ajenas, repetidas, contador obsoleto y justificación vacía |
+| Persistencia | Serialización, reproducción, corrupción, versión incompatible y snapshots alterados |
+| Store | Escritura y recarga mediante doble de LocalStorage, doble clic y fallo de cuota |
+| Evaluación | Fórmula, tres desenlaces, prioridad crítica, umbrales y recuperación pendiente |
+| Seguridad de recuperación | Restauración bloqueada con amenaza activa |
+| Revisión | Contrafactual desde snapshot sin modificar sesión original |
+| Asistente | Interpretación de evidencia disponible y ocultamiento de no descubierta |
+| Informe | Modelo fiel al historial, generación de PDF real y no mutación |
+| Grafo completo | Enumeración exhaustiva de todas las opciones habilitadas, sin rutas bloqueadas y siete decisiones |
+
+## Rutas obtenidas
+
+Se verificaron **711 rutas terminales**: **3 éxito**, **142 parciales**, **566 críticas**. Esta distribución cuenta combinaciones del grafo; no mide probabilidades reales de respuesta.
+
+| Ruta reproducible | Decisiones | P | I | E | Puntuación | Desenlace |
+|---|---:|---:|---:|---:|---:|---|
+| Referencia | 7 | 0 | 30 | 100 | 89.50 | Contenido exitosamente |
+| Respaldo protegido sin verificar, recuperación pendiente | 7 | 0 | 55 | 90 | 78.25 | Parcialmente controlado |
+| Demora, limpieza prematura, exposición y reconexión insegura | 7 | 100 | 100 | 30 | 7.50 | Crisis crítica |
+
+Los IDs exactos se encuentran en `verification/routes.json` y en `06-metodologia-puntuacion.md`.
+
+## Inspección visual y manual realizada por el agente
+
+Chrome de escritorio: se abrió Inicio en una ventana estrecha, se inició una sesión y se inspeccionó el SOC maximizado. Se seleccionó aislamiento de PC-FIN-01, se escribió una justificación y se confirmó la intervención. Se observaron P=10, I=30, E=80, hora 08:25, activo aislado, dos puntos en el historial gráfico y segunda situación. No se presentó una captura estática como interacción funcional.
+
+La inspección detectó navegación compacta sin nombres accesibles; se añadieron `aria-label` explícitos. Se corrigió el salto al contenido para que no alterara el hash de rutas. Estas correcciones pasaron TypeScript y build; no se declara una auditoría completa con lector de pantalla.
+
+PDF: generado realmente por jsPDF/AutoTable, abierto y renderizado con PyMuPDF. Se revisaron las once páginas de la versión de referencia después de ajustar cortes de párrafo y agrupación de bloques. Portada, márgenes, encabezados, tablas y numeración legibles; sin desbordamientos observados. Las fuentes PDF integradas cubren español y caracteres latinos; otros alfabetos requieren una fuente embebida adicional.
+
+## Fallos encontrados y corregidos
+
+1. Primera ejecución: 18/19 pruebas pasaron. Falló recuperación por comparación sensible al orden de claves después de Zod. Se implementó comparación canónica; la prueba pasó.
+2. La configuración de Vite empaquetada intentaba leer una carpeta superior restringida. Se usó `--configLoader native`.
+3. El test que exporta archivos importaba tipos Node no instalados como dependencia de desarrollo. Se convirtió ese test auxiliar a JavaScript ESM; la aplicación y pruebas del motor siguen en TypeScript estricto.
+4. Dependencias inicialmente ausentes: el usuario las instaló; se verificaron antes de ejecutar pruebas.
+
+## Límites de las comprobaciones
+
+El servidor de desarrollo con optimización de dependencias falló en el entorno restringido por acceso a carpetas superiores. La compilación y la previsualización de producción funcionaron. No se desactivaron restricciones del sistema.
+
+No se han realizado auditoría de seguridad externa, pruebas físicas en móviles, certificación WCAG, matriz multinavegador completa, evaluación docente ni revisión académica del grupo. La interacción visual recorrió una transición; las siete decisiones y todas sus rutas se verificaron en el motor automatizado. Un doble en memoria de LocalStorage comprueba el contrato del store; no emula todas las cuotas y políticas de todos los navegadores.
+
+La aplicación es educativa y local. Las pruebas validan el modelo implementado, no eficacia frente a ransomware real.
