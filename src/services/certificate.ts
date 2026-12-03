@@ -18,7 +18,7 @@ export function createCertificate(data: CertificateData) {
     title: 'Constancia de finalización - Cyber Crisis RD',
     subject: data.scenario,
     author: 'Grupo 2 - PUCMM',
-    creator: 'Cyber Crisis RD 1.1.0',
+    creator: 'Cyber Crisis RD 1.2.0',
   });
   const clean = (t: string) => t.replace(/[–—]/g, '-').replace(/→/g, '->');
 

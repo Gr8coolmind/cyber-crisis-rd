@@ -1,50 +1,58 @@
-import { useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Paperclip, ShieldCheck, ShieldAlert, ArrowRight, RotateCcw, Award } from 'lucide-react';
+import { Paperclip, ShieldCheck, ShieldAlert, ArrowRight, RotateCcw, Undo2 } from 'lucide-react';
 import { useSimulation } from '../store/simulationStore';
-import { emails, type Email, type Verdict } from '../scenarios/phishing';
-import { grade, summarize, type PhishingResult } from '../engine/phishingEngine';
+import { emails, type Email, type Response, type Verdict } from '../scenarios/phishing';
+import { grade, radar, summarize, WEIGHTS, type PhishingResult } from '../engine/phishingEngine';
 import { PageHeading } from '../components/ui/Primitives';
+import { CertificateCard } from '../components/certificate/CertificateCard';
+import { phishingCertificate } from '../services/certificateData';
 
-type Answers = Record<string, { marked: string[]; verdict?: Verdict; result?: PhishingResult }>;
+type Answer = { marked: string[]; verdict?: Verdict; response?: string; result?: PhishingResult };
+type Answers = Record<string, Answer>;
 
-const authLabel = { pass: 'correcto', fail: 'fallido', softfail: 'dudoso', none: 'sin firma' } as const;
+const authLabel = { pass: 'pass', fail: 'fail', softfail: 'softfail', none: 'none' } as const;
+const authWord = { pass: 'correcto', fail: 'fallido', softfail: 'dudoso', none: 'sin firma' } as const;
+
+/** Hash corto y estable: ordena las respuestas sin que la correcta quede siempre primera. */
+const hash = (t: string) =>
+  [...t].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+const ordered = (email: Email) =>
+  [...email.responses].sort((a, b) => hash(email.id + a.id) - hash(email.id + b.id));
 
 export default function Phishing() {
   const [current, setCurrent] = useState(emails[0].id);
   const [answers, setAnswers] = useState<Answers>({});
   const [hoverLink, setHoverLink] = useState(false);
-  const sessionAlias = useSimulation(st => st.session?.alias ?? '');
-  const [alias, setAlias] = useState(sessionAlias);
-  const certificate = async () => {
-    const c = await import('../services/certificate');
-    const done = emails.map(e => ({ id: e.id, ...answers[e.id], result: answers[e.id].result! }));
-    c.downloadCertificate(
-      c.phishingCertificate(
-        alias,
-        done.map(d => ({ id: d.id, verdict: d.verdict!, marked: d.marked, result: d.result })),
-      ),
-      'Constancia-Laboratorio-Phishing.pdf',
-    );
-  };
+  const sessionName = useSimulation(st => st.session?.alias ?? '');
+  const [name, setName] = useState(sessionName);
   const email = emails.find(e => e.id === current)!;
   const answer = answers[email.id] ?? { marked: [] };
   const done = Boolean(answer.result);
-  const results = emails.flatMap(e => (answers[e.id]?.result ? [answers[e.id].result!] : []));
-  const summary = summarize(results);
+  const locked = Boolean(answer.verdict);
+  const graded = emails.flatMap(e =>
+    answers[e.id]?.result ? [{ email: e, result: answers[e.id].result! }] : [],
+  );
+  const summary = summarize(graded.map(g => g.result));
+  const finished = graded.length === emails.length;
 
+  const save = (a: Answer) => setAnswers({ ...answers, [email.id]: a });
   const toggle = (zone: string) => {
-    if (done) return;
+    if (locked) return;
     const marked = answer.marked.includes(zone)
       ? answer.marked.filter(z => z !== zone)
       : [...answer.marked, zone];
-    setAnswers({ ...answers, [email.id]: { ...answer, marked } });
+    save({ ...answer, marked });
   };
-  const decide = (verdict: Verdict) => {
-    const result = grade(email, { verdict, marked: answer.marked });
-    setAnswers({ ...answers, [email.id]: { ...answer, verdict, result } });
+  const respond = (response: string) => {
+    const result = grade(email, { verdict: answer.verdict!, marked: answer.marked, response });
+    save({ ...answer, response, result });
   };
   const next = emails.find(e => !answers[e.id]?.result && e.id !== email.id);
+  const open = (id: string) => {
+    setCurrent(id);
+    setHoverLink(false);
+  };
 
   /** Estado visual de una zona: marcada por el participante y, tras decidir, si era pista o no. */
   const zoneClass = (zone: string) => {
@@ -57,15 +65,32 @@ export default function Phishing() {
   const zp = (zone: string) => ({
     className: zoneClass(zone),
     pressed: answer.marked.includes(zone),
-    disabled: done,
+    disabled: locked,
     onToggle: () => toggle(zone),
   });
+
+  const certificate = useMemo(
+    () =>
+      finished
+        ? phishingCertificate(
+            name,
+            emails.map(e => ({
+              id: e.id,
+              verdict: answers[e.id].verdict!,
+              marked: answers[e.id].marked,
+              response: answers[e.id].response,
+              result: answers[e.id].result!,
+            })),
+          )
+        : null,
+    [finished, name, answers],
+  );
 
   return (
     <>
       <PageHeading
         title="Laboratorio de phishing"
-        description="Antes del ransomware hubo un correo. Revisa la bandeja de Finanzas, marca lo sospechoso y decide."
+        description="Antes del ransomware hubo un correo. Revisa la bandeja de Finanzas, marca lo sospechoso, decide y responde."
         action={
           <p className="phish-score" aria-live="polite">
             <strong>
@@ -76,9 +101,18 @@ export default function Phishing() {
         }
       />
       <ol className="phish-steps">
-        <li>Haz clic en las partes del correo que te parezcan sospechosas.</li>
-        <li>Pasa el cursor por el enlace para ver a dónde lleva de verdad.</li>
-        <li>Decide si es legítimo o phishing y lee la explicación.</li>
+        <li>
+          <b>Marca</b> las partes del correo que te parezcan sospechosas.
+        </li>
+        <li>
+          <b>Inspecciona</b> el destino real del enlace y los encabezados técnicos.
+        </li>
+        <li>
+          <b>Clasifica</b> el correo: legítimo o phishing.
+        </li>
+        <li>
+          <b>Responde</b>: elige qué harías a continuación.
+        </li>
       </ol>
 
       <div className="phish-layout">
@@ -91,20 +125,19 @@ export default function Phishing() {
                 type="button"
                 className={`inbox-item ${e.id === current ? 'is-open' : ''} ${r ? (r.correct ? 'is-right' : 'is-wrong') : ''}`}
                 aria-current={e.id === current}
-                onClick={() => {
-                  setCurrent(e.id);
-                  setHoverLink(false);
-                }}
+                onClick={() => open(e.id)}
               >
                 <span className="inbox-from">{e.from.name}</span>
                 <span className="inbox-subject">{e.subject}</span>
-                <span className="inbox-state">{r ? (r.correct ? 'Acertaste' : 'Fallaste') : e.date}</span>
+                <span className="inbox-state">
+                  {r ? `${r.correct ? 'Acertaste' : 'Fallaste'} · ${r.points} pts` : e.date}
+                </span>
               </button>
             );
           })}
         </nav>
 
-        <article className="mail" data-ui aria-labelledby="mail-subject">
+        <article className="mail" data-ui aria-labelledby="mail-subject" key={email.id}>
           <header className="mail-head">
             <h2 id="mail-subject">
               <Zone {...zp('subject')}>{email.subject}</Zone>
@@ -133,10 +166,24 @@ export default function Phishing() {
             </dl>
             <details className="mail-auth">
               <summary>Ver encabezados técnicos</summary>
-              <Zone {...zp('auth')}>
-                SPF {authLabel[email.auth.spf]} · DKIM {authLabel[email.auth.dkim]} · DMARC{' '}
-                {authLabel[email.auth.dmarc]}
-              </Zone>
+              <dl className="mail-raw">
+                <dt>Return-Path</dt>
+                <dd>{email.returnPath}</dd>
+                <dt>Received</dt>
+                <dd>from {email.relay}</dd>
+                <dt>Authentication-Results</dt>
+                <dd>
+                  <Zone {...zp('auth')}>
+                    spf={authLabel[email.auth.spf]} dkim={authLabel[email.auth.dkim]} dmarc=
+                    {authLabel[email.auth.dmarc]}
+                  </Zone>
+                </dd>
+              </dl>
+              <p className="mail-raw-note">
+                SPF {authWord[email.auth.spf]} · DKIM {authWord[email.auth.dkim]} · DMARC{' '}
+                {authWord[email.auth.dmarc]}. Comprueban el dominio que envía, no las intenciones de quien
+                escribe.
+              </p>
             </details>
           </header>
 
@@ -172,6 +219,14 @@ export default function Phishing() {
                 </span>
               </p>
             )}
+            {email.qr && (
+              <Zone {...zp('qr')}>
+                <span className="mail-qr">
+                  <QrCode seed={email.id} />
+                  <span>{email.qr.caption}</span>
+                </span>
+              </Zone>
+            )}
             {email.attachment && (
               <Zone {...zp('attachment')}>
                 <span className="mail-attachment">
@@ -179,94 +234,151 @@ export default function Phishing() {
                 </span>
               </Zone>
             )}
+            {email.quote && (
+              <blockquote className="mail-quote">
+                <cite>
+                  El {email.quote.date}, {email.quote.from} escribió:
+                </cite>
+                <p>{email.quote.text}</p>
+              </blockquote>
+            )}
           </div>
 
           <footer className="mail-status" aria-live="polite">
-            {email.link ? (
-              hoverLink ? (
-                <>
-                  Destino real: <span className="addr">{email.link.href}</span>
-                </>
-              ) : (
-                'Pasa el cursor (o el foco) por el enlace para ver su destino real.'
-              )
-            ) : (
-              'Este correo no tiene enlaces.'
-            )}
+            {email.link
+              ? hoverLink
+                ? [
+                    'Destino real: ',
+                    <span key="h" className="addr">
+                      {email.link.href}
+                    </span>,
+                  ]
+                : 'Pasa el cursor (o el foco) por el enlace para ver su destino real.'
+              : email.qr
+                ? 'Un código QR no muestra su destino: solo se ve al escanearlo, fuera de las protecciones del correo.'
+                : 'Este correo no tiene enlaces.'}
           </footer>
         </article>
 
-        <aside className="verdict" aria-label="Tu decisión">
-          {!done ? (
+        <aside className="verdict" aria-label="Tu decisión" key={`${email.id}-${answer.verdict ?? 'x'}`}>
+          {!answer.verdict && (
             <>
               <p className="verdict-count">
                 <strong>{answer.marked.length}</strong>{' '}
                 {answer.marked.length === 1 ? 'zona marcada' : 'zonas marcadas'}
               </p>
               <p className="muted">
-                Criterio: 60 puntos por el veredicto y 40 repartidos entre los indicadores encontrados. Cada
-                zona marcada sin indicador descuenta 10.
+                Criterio: {WEIGHTS.verdict} puntos por la clasificación, {WEIGHTS.clues} repartidos entre los
+                indicadores y {WEIGHTS.response} por la respuesta. Cada zona marcada sin indicador descuenta{' '}
+                {WEIGHTS.falseAlarm}.
               </p>
               <div className="verdict-buttons">
-                <button onClick={() => decide('legit')}>
+                <button onClick={() => save({ ...answer, verdict: 'legit' })}>
                   <ShieldCheck size={18} /> Es legítimo
                 </button>
-                <button className="primary" onClick={() => decide('phishing')}>
+                <button className="primary" onClick={() => save({ ...answer, verdict: 'phishing' })}>
                   <ShieldAlert size={18} /> Es phishing
                 </button>
               </div>
             </>
-          ) : (
-            <Feedback email={email} result={answer.result!} />
+          )}
+          {answer.verdict && !done && (
+            <>
+              <p className="verdict-picked">
+                Lo clasificaste como{' '}
+                <strong>{answer.verdict === 'phishing' ? 'phishing' : 'legítimo'}</strong>.
+              </p>
+              <fieldset className="responses">
+                <legend>¿Qué haces ahora?</legend>
+                {ordered(email).map(r => (
+                  <button key={r.id} className="response" onClick={() => respond(r.id)}>
+                    {r.text}
+                  </button>
+                ))}
+              </fieldset>
+              <button className="link-button" onClick={() => save({ marked: answer.marked })}>
+                <Undo2 size={15} /> Cambiar clasificación
+              </button>
+            </>
+          )}
+          {done && (
+            <Feedback
+              email={email}
+              result={answer.result!}
+              response={email.responses.find(r => r.id === answer.response)}
+            />
           )}
           {done &&
             (next ? (
-              <button className="primary" onClick={() => setCurrent(next.id)}>
+              <button className="primary" onClick={() => open(next.id)}>
                 Siguiente correo <ArrowRight size={18} />
               </button>
             ) : (
-              <div className="phish-end">
-                <p>
-                  Bandeja completa:{' '}
-                  <strong>
-                    {summary.correct} de {emails.length}
-                  </strong>{' '}
-                  correctos, {summary.average} puntos de media.
-                </p>
-                <p className="muted">
-                  Un adjunto como la factura con macros es una puerta de entrada típica del ransomware. Ahora
-                  gestiona lo que pasa cuando alguien sí la abrió.
-                </p>
-                <label className="field">
-                  <span className="field-label">Tu nombre para la constancia</span>
-                  <input
-                    maxLength={60}
-                    value={alias}
-                    autoComplete="off"
-                    onChange={e => setAlias(e.target.value)}
-                    placeholder="Como quieres que aparezca"
-                  />
-                </label>
-                <div className="actions">
-                  <button className="primary" onClick={certificate}>
-                    <Award size={18} /> Descargar constancia
-                  </button>
-                  <Link className="button" to="/">
-                    Ir al incidente <ArrowRight size={18} />
-                  </Link>
-                  <button
-                    onClick={() => {
-                      setAnswers({});
-                      setCurrent(emails[0].id);
-                    }}
-                  >
-                    <RotateCcw size={16} /> Repetir
-                  </button>
-                </div>
-              </div>
+              <a className="button primary" href="#phish-end">
+                Ver tu resumen <ArrowRight size={18} />
+              </a>
             ))}
         </aside>
       </div>
+
+      {finished && certificate && (
+        <section className="phish-end" id="phish-end" aria-labelledby="phish-end-title">
+          <div className="phish-end-head">
+            <h2 id="phish-end-title">
+              {summary.correct} de {emails.length} correos bien clasificados
+            </h2>
+            <p>
+              {summary.average} puntos de media. {graded.filter(g => g.result.responseOk).length} de{' '}
+              {emails.length} respuestas adecuadas.
+            </p>
+          </div>
+          <div className="radar">
+            <h3>Qué indicadores detectas</h3>
+            <ul>
+              {radar(graded).map(r => (
+                <li key={r.kind}>
+                  <span>{r.label}</span>
+                  <span className="radar-bar" aria-hidden="true">
+                    <i style={{ transform: `scaleX(${r.found / r.total})` }} />
+                  </span>
+                  <b>
+                    {r.found}/{r.total}
+                  </b>
+                </li>
+              ))}
+            </ul>
+            <p className="muted small">
+              La factura con macros es una puerta de entrada típica del ransomware. En la simulación gestionas
+              lo que pasa cuando alguien sí la abrió.
+            </p>
+          </div>
+          <label className="field phish-name">
+            <span className="field-label">Tu nombre para la constancia</span>
+            <input
+              maxLength={60}
+              value={name}
+              autoComplete="off"
+              onChange={e => setName(e.target.value)}
+              placeholder="Como quieres que aparezca"
+            />
+          </label>
+          <CertificateCard data={certificate} file="Constancia-Laboratorio-Phishing.pdf" />
+          <div className="actions">
+            <Link className="button" to="/">
+              Ir al incidente <ArrowRight size={18} />
+            </Link>
+            <button
+              onClick={() => {
+                setAnswers({});
+                open(emails[0].id);
+                window.scrollTo({ top: 0 });
+              }}
+            >
+              <RotateCcw size={16} /> Repetir la bandeja
+            </button>
+          </div>
+        </section>
+      )}
     </>
   );
 }
@@ -299,7 +411,52 @@ function Zone(props: {
   );
 }
 
-function Feedback({ email, result }: { email: Email; result: PhishingResult }) {
+/**
+ * Código QR ilustrativo: tiene los tres marcadores de posición de un QR real, pero el resto es
+ * un patrón aleatorio fijo. No codifica ninguna dirección y no se puede escanear.
+ */
+function QrCode({ seed }: { seed: string }) {
+  const n = 25;
+  let h = hash(seed);
+  const cells: [number, number][] = [];
+  const finder = (x: number, y: number) => (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      h = Math.imul(h ^ (x * 31 + y), 2654435761) >>> 0;
+      if (!finder(x, y) && h % 100 < 47) cells.push([x, y]);
+    }
+  const eye = (x: number, y: number) => (
+    <g key={`${x}-${y}`}>
+      <rect x={x} y={y} width={7} height={7} />
+      <rect x={x + 1} y={y + 1} width={5} height={5} fill="#fff" />
+      <rect x={x + 2} y={y + 2} width={3} height={3} />
+    </g>
+  );
+  return (
+    <svg viewBox={`-2 -2 ${n + 4} ${n + 4}`} width="132" height="132" role="img" aria-label="Código QR">
+      <rect x={-2} y={-2} width={n + 4} height={n + 4} fill="#fff" />
+      <g fill="#111">
+        {cells.map(([x, y]) => (
+          <rect key={`${x}.${y}`} x={x} y={y} width={1.02} height={1.02} />
+        ))}
+        {eye(0, 0)}
+        {eye(n - 7, 0)}
+        {eye(0, n - 7)}
+      </g>
+    </svg>
+  );
+}
+
+function Feedback({
+  email,
+  result,
+  response,
+}: {
+  email: Email;
+  result: PhishingResult;
+  response?: Response;
+}) {
+  const best = email.responses.find(r => r.ok)!;
   return (
     <div className="feedback-card">
       <p className={`feedback-verdict ${result.correct ? 'ok' : 'bad'}`}>
@@ -322,11 +479,20 @@ function Feedback({ email, result }: { email: Email; result: PhishingResult }) {
       {result.falseAlarms.length > 0 && (
         <p className="muted">
           {result.falseAlarms.length === 1
-            ? 'Una zona marcada no era'
-            : `${result.falseAlarms.length} zonas marcadas no eran`}{' '}
-          sospechosa{result.falseAlarms.length === 1 ? '' : 's'}.
+            ? 'Una zona marcada no era un indicador'
+            : `${result.falseAlarms.length} zonas marcadas no eran indicadores`}
+          : −{WEIGHTS.falseAlarm * result.falseAlarms.length} pts.
         </p>
       )}
+      <div className={`response-check ${result.responseOk ? 'ok' : 'bad'}`}>
+        <strong>{result.responseOk ? 'Buena respuesta' : 'Respuesta a revisar'}</strong>
+        {response && <p>{response.why}</p>}
+        {!result.responseOk && (
+          <p>
+            <b>Lo adecuado:</b> {best.text} {best.why}
+          </p>
+        )}
+      </div>
       <p className="lesson">{email.lesson}</p>
       {email.technique && (
         <p className="muted">

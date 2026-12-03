@@ -11,7 +11,7 @@ export function createPdf(s: Scenario, session: Session, generatedAt = new Date(
     title: 'Cyber Crisis RD - ' + s.metadata.incident,
     subject: 'Informe educativo de respuesta a incidentes',
     author: 'Grupo 2 - PUCMM',
-    creator: 'Cyber Crisis RD 1.1.0',
+    creator: 'Cyber Crisis RD 1.2.0',
   });
   const clean = (t: string) =>
     t
@@ -89,7 +89,7 @@ export function createPdf(s: Scenario, session: Session, generatedAt = new Date(
   text('Estado del ejercicio: ' + session.current.status, 10);
   y = 243;
   text(
-    'Entorno completamente ficticio y educativo. Las ponderaciones no son métricas oficiales de NIST. Versión 1.1.0.',
+    'Entorno completamente ficticio y educativo. Las ponderaciones no son métricas oficiales de NIST. Versión 1.2.0.',
     10,
   );
   doc.addPage();

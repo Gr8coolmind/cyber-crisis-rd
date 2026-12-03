@@ -53,7 +53,7 @@ export function ransomwareCertificate(s: Scenario, session: Session, issuedAt = 
 
 export function phishingCertificate(
   alias: string,
-  answers: { id: string; verdict: string; marked: string[]; result: PhishingResult }[],
+  answers: { id: string; verdict: string; marked: string[]; response?: string; result: PhishingResult }[],
   issuedAt = new Date(),
 ): CertificateData {
   const summary = summarize(answers.map(a => a.result));
@@ -62,12 +62,12 @@ export function phishingCertificate(
     scenario: 'Laboratorio de phishing · bandeja de Finanzas',
     result: `${summary.correct} de ${emails.length} correos clasificados correctamente`,
     score: `${summary.average} / 100`,
-    detail: 'Análisis de remitentes, enlaces, adjuntos y encabezados SPF, DKIM y DMARC.',
+    detail: `Análisis de remitentes, enlaces, códigos QR, adjuntos y encabezados SPF, DKIM y DMARC. ${answers.filter(a => a.result.responseOk).length} de ${emails.length} respuestas adecuadas.`,
     issuedAt,
     code: certificateCode([
       'phishing',
       alias,
-      ...answers.map(a => `${a.id}:${a.verdict}:${[...a.marked].sort().join(',')}`),
+      ...answers.map(a => `${a.id}:${a.verdict}:${[...a.marked].sort().join(',')}:${a.response ?? ''}`),
     ]),
   };
 }

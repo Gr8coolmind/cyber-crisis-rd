@@ -4,6 +4,9 @@ import { scenario as s } from '../src/scenarios';
 import { createSession, decide, optionsFor } from '../src/engine/simulationEngine';
 import { outcome, score } from '../src/engine/scoringEngine';
 import { createPdf } from '../src/services/pdfGenerator';
+import { createCertificate, phishingCertificate, ransomwareCertificate } from '../src/services/certificate';
+import { emails } from '../src/scenarios/phishing';
+import { grade } from '../src/engine/phishingEngine';
 it('exporta resultados reales de las rutas y PDF de referencia', () => {
   const reason = 'Ruta reproducible de verificación automatizada.';
   const paths = {
@@ -55,5 +58,23 @@ it('exporta resultados reales de las rutas y PDF de referencia', () => {
   );
   const pdf = createPdf(s, runs[0].session);
   writeFileSync('output/pdf/Cyber-Crisis-RD-INC-2026-001.pdf', new Uint8Array(pdf.output('arraybuffer')));
+  // Constancias de muestra (fecha fija para que el archivo sea reproducible).
+  const at = new Date('2026-11-24T12:00:00Z');
+  const sample = { ...runs[0].session, alias: 'Participante de ejemplo' };
+  const save = (file, data) =>
+    writeFileSync(`output/pdf/${file}`, new Uint8Array(createCertificate(data).output('arraybuffer')));
+  save('Constancia-ejemplo-ransomware.pdf', ransomwareCertificate(s, sample, at));
+  const answers = emails.map(e => {
+    const marked = e.clues.map(c => c.zone);
+    const response = e.responses.find(r => r.ok).id;
+    return {
+      id: e.id,
+      verdict: e.verdict,
+      marked,
+      response,
+      result: grade(e, { verdict: e.verdict, marked, response }),
+    };
+  });
+  save('Constancia-ejemplo-phishing.pdf', phishingCertificate('Participante de ejemplo', answers, at));
   expect(count).toBeGreaterThan(500);
 });

@@ -99,7 +99,7 @@ export function Layout() {
           </div>
           <p>
             PUCMM · Grupo 2<br />
-            <small>Ciberinteligencia / v1.1.0</small>
+            <small>Ciberinteligencia / v1.2.0</small>
           </p>
           <button
             className="collapse-button"

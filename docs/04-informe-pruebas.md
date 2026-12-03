@@ -6,6 +6,8 @@ Resultado final registrado: **30/30 pruebas aprobadas, 0 fallos**.
 
 Actualización v1.1.0 (2 de diciembre de 2026, mismo tipo de ejecutor): **42/42 pruebas aprobadas, 0 fallos**. Se añadieron `tests/phishing.test.ts` (datos del laboratorio, dominios reservados `.example`, coherencia entre pistas y zonas, corrección y resumen) y `tests/certificate.test.ts` (código de verificación determinista y PDF real de la constancia).
 
+Actualización v1.2.0 (2 de diciembre de 2026, ejecutor: Claude Code): **47/47 pruebas aprobadas, 0 fallos**. Ver la sección «Verificación v1.2.0» al final.
+
 ## Evidencia reproducible
 
 - `verification/vitest.json`: reporte máquina de la última ejecución de Vitest. Consultar sus contadores y resultados, no inferir éxito por la existencia del archivo.
@@ -71,3 +73,45 @@ El servidor de desarrollo con optimización de dependencias falló en el entorno
 No se han realizado auditoría de seguridad externa, pruebas físicas en móviles, certificación WCAG, matriz multinavegador completa, evaluación docente ni revisión académica del grupo. La interacción visual recorrió una transición; las siete decisiones y todas sus rutas se verificaron en el motor automatizado. Un doble en memoria de LocalStorage comprueba el contrato del store; no emula todas las cuotas y políticas de todos los navegadores.
 
 La aplicación es educativa y local. Las pruebas validan el modelo implementado, no eficacia frente a ransomware real.
+
+## Verificación v1.2.0
+
+Ejecutor: Claude Code (agente de programación), Windows 11, Node 24. Fecha: 2 de diciembre de 2026.
+
+| Comprobación | Comando o método | Resultado |
+|---|---|---|
+| Pruebas automatizadas | `npm test -- --reporter=json --outputFile=docs/verification/vitest.json` | 47/47 aprobadas, 7 archivos |
+| Tipos | `npm run typecheck` | Sin errores |
+| Formato | `npm run format:check` | Todos los archivos conformes |
+| Compilación | `npm run build` | Completada |
+| Constancias | PDF exportados por `tests/artifacts.test.js` y renderizados con PyMuPDF | Una página, texto completo, sin desbordes |
+
+Nuevas pruebas del laboratorio de phishing:
+
+| Prueba | Qué garantiza |
+|---|---|
+| Tres respuestas y solo una adecuada | Ningún correo tiene respuestas ambiguas |
+| IP de documentación (RFC 5737) y dominios `.example` | Ningún dato apunta a infraestructura real |
+| Técnicas variadas | Hay QR, adjunto `.html`, hilo comprometido y al menos tres correos legítimos |
+| 100 con clasificación, indicadores y respuesta | La fórmula 50/30/20 suma 100 |
+| Reparto de indicadores y falsas alarmas | 3 de 6 indicadores = 15 puntos; cada falsa alarma resta 10 |
+| Mala respuesta | Cuesta 20 puntos aunque la clasificación sea correcta |
+| Clasificación equivocada | Nunca aprueba |
+| Radar por familia | Los totales coinciden con los indicadores del correo |
+
+Evidencias generadas en `output/pdf/`: `Cyber-Crisis-RD-INC-2026-001.pdf` (informe de la ruta de referencia), `Constancia-ejemplo-ransomware.pdf` (89.5 / 100) y `Constancia-ejemplo-phishing.pdf` (10 de 10, 100 / 100).
+
+### Inspección en navegador (Chrome, escritorio)
+
+- Inicio: el campo «¿Cómo te llamas?» impide empezar sin nombre y explica que no es un registro.
+- Centro de operaciones: título personalizado, conteo de indicadores con su cambio (−25 en verde, +5 en rojo tras aislar), gráfica con eje fijo Inicio–D7 y umbral crítico.
+- Informe final con una ruta completa de referencia: puntuación 89.5, vista previa de constancia con nombre y código, gráfica con las siete decisiones.
+- Laboratorio de phishing: encabezados técnicos, QR, paso de respuesta con opciones en orden variable, retroalimentación de respuesta, y resumen final con radar y constancia tras completar los diez correos.
+
+Para la prueba de la ruta completa se guardó la sesión del navegador, se cargó la ruta de referencia y después se restauró la sesión original.
+
+### Fallos encontrados y corregidos en v1.2.0
+
+1. La gráfica de evolución con una sola decisión mostraba puntos sueltos sin eje temporal: se fijó el dominio Inicio–D7 y se añadió un texto guía.
+2. La vista previa de la constancia usaba unidades `cqw` medidas sobre la caja de contenido del propio contenedor y salía pequeña: el relleno pasó a porcentajes y se reescalaron las fuentes.
+3. El servidor de desarrollo sirvió un módulo antiguo tras varios cambios en caliente: se reinició con `--force`. No afectó a la compilación de producción.

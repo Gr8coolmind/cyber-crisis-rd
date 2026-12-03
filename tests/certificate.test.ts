@@ -32,7 +32,14 @@ describe('Constancia de finalización', () => {
   it('resume el laboratorio de phishing', () => {
     const answers = emails.map(e => {
       const marked = e.clues.map(c => c.zone);
-      return { id: e.id, verdict: e.verdict, marked, result: grade(e, { verdict: e.verdict, marked }) };
+      const response = e.responses.find(r => r.ok)!.id;
+      return {
+        id: e.id,
+        verdict: e.verdict,
+        marked,
+        response,
+        result: grade(e, { verdict: e.verdict, marked, response }),
+      };
     });
     const data = phishingCertificate('', answers, at);
     expect(data.result).toBe(`${emails.length} de ${emails.length} correos clasificados correctamente`);

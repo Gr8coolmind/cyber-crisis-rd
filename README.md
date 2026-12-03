@@ -17,7 +17,7 @@
 ![Tailwind](https://img.shields.io/badge/Tailwind_4-0f172a?style=flat-square&logo=tailwindcss&logoColor=38bdf8)
 ![Zustand](https://img.shields.io/badge/Zustand-443e38?style=flat-square)
 ![Zod](https://img.shields.io/badge/Zod-3e67b1?style=flat-square&logo=zod&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-42%20tests-6e9f18?style=flat-square&logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-47%20tests-6e9f18?style=flat-square&logo=vitest&logoColor=white)
 ![MITRE ATT&CK](https://img.shields.io/badge/MITRE-ATT%26CK-c0392b?style=flat-square)
 ![NIST](https://img.shields.io/badge/NIST-SP%20800--61r3-1f2937?style=flat-square)
 
@@ -33,11 +33,11 @@
 
 Asumes el rol de **analista SOC** durante un ataque de **ransomware ficticio** en *Corporación Quisqueya Digital, S.R.L.* (Santiago de los Caballeros, RD). Son **7 decisiones** en tiempo narrativo: cada intervención modifica la propagación, el impacto operativo, la preservación de evidencia y el estado de los activos, hasta llegar a uno de **3 desenlaces**.
 
-Antes del incidente, el **laboratorio de phishing** pone en tus manos la bandeja de Finanzas: seis correos ficticios para inspeccionar remitentes, enlaces, adjuntos y encabezados SPF/DKIM/DMARC. Al terminar cada escenario puedes descargar una **constancia de finalización** en PDF.
+Antes del incidente, el **laboratorio de phishing** pone en tus manos la bandeja de Finanzas: diez correos ficticios (siete maliciosos y tres legítimos) para inspeccionar remitentes, enlaces, códigos QR, adjuntos y encabezados SPF/DKIM/DMARC, clasificarlos y decidir qué hacer. La simulación te pide tu nombre (no es un registro) y, al terminar cada escenario, genera una **constancia de finalización** en PDF.
 
 > 100 % simulado: no se ejecuta malware, no se usan credenciales y no hay backend. Todo corre en tu navegador.
 
-Proyecto académico · **PUCMM · Ciberinteligencia · Grupo 2** · v1.1.0
+Proyecto académico · **PUCMM · Ciberinteligencia · Grupo 2** · v1.2.0
 
 <table>
 <tr>
@@ -55,7 +55,7 @@ Proyecto académico · **PUCMM · Ciberinteligencia · Grupo 2** · v1.1.0
 
 ## ✨ En números
 
-| 7 | 12 | 3 | 711 | 6 | 42 |
+| 7 | 12 | 3 | 711 | 10 | 47 |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | decisiones | evidencias ficticias | desenlaces | rutas verificadas | correos de phishing | tests automatizados |
 
@@ -74,7 +74,7 @@ npm run dev        # http://127.0.0.1:5173
 
 | Comando | Qué hace |
 |---|---|
-| `npm test` | 42 pruebas (motor, rutas, persistencia, store, evaluación, PDF, phishing y constancias) |
+| `npm test` | 47 pruebas (motor, rutas, persistencia, store, evaluación, PDF, phishing y constancias) |
 | `npm run build` | Verificación de tipos y compilación de producción en `dist/` |
 | `npm run preview` | Sirve la compilación en `http://127.0.0.1:4173` |
 | `npm run format` | Formatea el código con Prettier |
@@ -87,7 +87,7 @@ Para exponer con proyector, pulsa **P** (o el botón de pizarra en la barra supe
 
 ## 🧩 Funciones
 
-- Nueve módulos navegables; diseño oscuro y adaptable, menú compacto, ayudas de teclado, estados explícitos y modo presentación.
+- Diez módulos navegables; diseño oscuro y adaptable, menú compacto, ayudas de teclado, estados explícitos y modo presentación.
 - Motor puro separado del JSON, operadores declarativos, bloqueo de alternativas y reproducción determinista.
 - Doce evidencias ficticias; pérdida irreversible de artefactos, registros y asociaciones MITRE diferenciadas por confianza.
 - Dashboard, topología, historial y gráficos derivados de la sesión.
@@ -95,7 +95,9 @@ Para exponer con proyector, pulsa **P** (o el botón de pizarra en la barra supe
 - Evaluación con prioridad de condiciones críticas, fortalezas, riesgos y recomendaciones por ruta.
 - PDF local con portada, tablas paginadas, decisiones, evidencias y referencias.
 - Asistente educativo de reglas, sin IA generativa.
-- Laboratorio de phishing: zonas marcables, destino real de cada enlace, encabezados SPF/DKIM/DMARC, retroalimentación por pista y técnica MITRE (T1566.001, T1566.002, T1656). Motor de corrección puro en `src/engine/phishingEngine.ts`.
+- Laboratorio de phishing en cuatro pasos (marcar, inspeccionar, clasificar y responder): destino real de cada enlace, encabezados `Return-Path`, `Received` y SPF/DKIM/DMARC, QR ilustrativo, hilo de proveedor comprometido, retroalimentación por indicador y por respuesta, técnica MITRE (T1566.001, T1566.002, T1656, T1586.002) y resumen por familias de indicadores. Motor de corrección puro en `src/engine/phishingEngine.ts`.
+- Nombre del participante para personalizar la simulación, guardado solo en el navegador.
+- Gráfica de evolución con eje fijo de siete decisiones y umbral crítico; animaciones sutiles que se desactivan con «reducir movimiento».
 - Constancia de finalización en PDF para cada escenario, con un código de verificación determinista: la misma ruta produce siempre el mismo código. Es una constancia educativa, no una certificación.
 - After-Action Review con alternativas desde snapshots y estrategia de referencia.
 
@@ -124,7 +126,7 @@ flowchart LR
 
 ## 🧪 Pruebas
 
-`tests/` contiene validación, motor, rutas, límites, persistencia, store, evaluación, alternativas históricas y generación real de PDF. La búsqueda exhaustiva recorre **711 rutas habilitadas**. Los resultados reproducibles se escriben en `docs/verification/routes.json` y el ejemplo PDF en `output/pdf/`.
+`tests/` contiene validación, motor, rutas, límites, persistencia, store, evaluación, alternativas históricas y generación real de PDF. La búsqueda exhaustiva recorre **711 rutas habilitadas**. Los resultados reproducibles se escriben en `docs/verification/routes.json` y los PDF de ejemplo (informe y dos constancias) en `output/pdf/`.
 
 ```bash
 npm test -- --reporter=json --outputFile=docs/verification/vitest.json
@@ -140,6 +142,8 @@ Para cabeceras del servidor: recomendar `X-Content-Type-Options: nosniff`, `Refe
 
 ## 📚 Documentación
 
+Índice de los nueve entregables del curso: **[ENTREGABLES.md](ENTREGABLES.md)**.
+
 1. [Arquitectura técnica](docs/01-arquitectura-tecnica.md)
 2. [Escenario](docs/02-documento-escenario.md)
 3. [Manual de usuario](docs/03-manual-usuario.md)
@@ -148,5 +152,6 @@ Para cabeceras del servidor: recomendar `X-Content-Type-Options: nosniff`, `Refe
 6. [Metodología de puntuación](docs/06-metodologia-puntuacion.md)
 7. [Defensa grupal](docs/07-guia-defensa-grupal.md)
 8. [Matriz de rúbrica](docs/08-matriz-cumplimiento-rubrica.md)
+9. [Investigación y fundamentación](docs/09-investigacion-fundamentacion.md)
 
 Las ponderaciones son educativas, no métricas oficiales de NIST. No se atribuyen certificaciones ni validaciones académicas a los integrantes.

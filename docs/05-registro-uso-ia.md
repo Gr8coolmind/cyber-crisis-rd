@@ -36,3 +36,36 @@ Se consultaron páginas oficiales de NIST y MITRE, enlazadas en el escenario y l
 No hay evidencia en esta conversación de revisión o aprobación académica por miembros del Grupo 2. Cada integrante debe registrar su nombre real, fecha, archivos revisados, comando o recorrido ejecutado y resultado observado antes de presentar la entrega. Revisar especialmente las ponderaciones, la distinción sospecha/inferencia/confirmación, el manual y la lectura de CISA. Las tareas pendientes no deben marcarse como completadas sin realizarlas.
 
 La IA apoyó la construcción; la responsabilidad de comprender y defender el proyecto corresponde al equipo. Los resultados de pruebas aquí registrados pertenecen a ejecuciones del agente, no se atribuyen a los estudiantes.
+
+## Versión 1.1.0 y 1.2.0 (2 de diciembre de 2026)
+
+Herramienta: **Claude Code** (Anthropic), modelo Claude Opus 5.5, en el equipo del usuario. Las instrucciones las dio el usuario en lenguaje natural; el agente leyó el código, lo modificó y lo verificó.
+
+### Actividades realizadas con asistencia
+
+| Actividad | Qué hizo la IA |
+|---|---|
+| Calidad de código | Prettier, CI en GitHub Actions, limpieza de tipos |
+| Identidad visual | Paleta grafito con naranja de seguridad, tipografía Cabinet Grotesk, foto con licencia CC BY-SA |
+| Laboratorio de phishing | Diez correos ficticios, zonas marcables, encabezados, QR ilustrativo, paso de respuesta, motor de corrección y resumen por familias |
+| Personalización | Nombre del participante (sin registro) en la simulación y en las constancias |
+| Constancias | Vista previa y PDF con código de verificación determinista |
+| Gráfica y movimiento | Eje fijo de siete decisiones, umbral crítico y animaciones sutiles con alternativa sin movimiento |
+| Documentación | Actualización de los documentos 01, 03 a 08, nuevo 09 y `ENTREGABLES.md` |
+| Publicación | Commits y despliegue en GitHub Pages |
+
+### Mecanismos de validación
+
+1. **Automáticos:** TypeScript estricto, 47 pruebas de Vitest, Prettier y compilación de Vite en cada cambio, y CI en GitHub.
+2. **Datos verificables por prueba:** dominios `.example`, IP de documentación, una sola respuesta adecuada por correo, pistas que apuntan a zonas existentes.
+3. **Revisión visual:** el agente abrió la aplicación en Chrome y revisó cada pantalla modificada; un inspector de diseño midió tipografía, contraste y desbordes en tres anchos de pantalla.
+4. **PDF:** las constancias y el informe se generaron realmente y se renderizaron para inspección.
+5. **Revisión humana:** el usuario revisó la aplicación en su navegador durante el trabajo y pidió cambios concretos (por ejemplo, reformular el texto del criterio de puntuación del laboratorio, pedir el nombre del participante y corregir la gráfica).
+
+### Fuentes
+
+Las fuentes del laboratorio (RFC 7208, 6376, 7489, 2606 y 5737; MITRE ATT&CK; guía de phishing de CISA, NSA, FBI y MS-ISAC) se citan en `09-investigacion-fundamentacion.md`. No se inventaron estadísticas ni citas.
+
+### Responsabilidad
+
+Los integrantes del Grupo 2 deben comprender, revisar y poder defender cada parte. Registrar aquí, sin datos sensibles, quién revisó qué y cuándo.

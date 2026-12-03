@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { emails, headerZones } from '../src/scenarios/phishing';
-import { grade, summarize } from '../src/engine/phishingEngine';
+import { grade, radar, summarize } from '../src/engine/phishingEngine';
 
 const bodyZones = (id: string) =>
   emails
@@ -40,35 +40,88 @@ describe('laboratorio de phishing: datos', () => {
       } else expect(e.clues).toHaveLength(0);
     }
   });
+
+  it('cada correo tiene tres respuestas y solo una adecuada', () => {
+    for (const e of emails) {
+      expect(e.responses, e.id).toHaveLength(3);
+      expect(
+        e.responses.filter(r => r.ok),
+        e.id,
+      ).toHaveLength(1);
+      expect(new Set(e.responses.map(r => r.id)).size).toBe(3);
+    }
+  });
+
+  it('los servidores de entrega usan IP de documentación (RFC 5737) y dominios .example', () => {
+    for (const e of emails) {
+      expect(e.relay).toMatch(/\.example \[(192\.0\.2|198\.51\.100|203\.0\.113)\.\d{1,3}\]$/);
+      expect(e.returnPath).toMatch(/\.example$/);
+    }
+  });
+
+  it('cubre técnicas variadas: QR, adjunto HTML, hilo comprometido y legítimos con plazo', () => {
+    expect(emails.length).toBeGreaterThanOrEqual(10);
+    expect(emails.some(e => e.qr)).toBe(true);
+    expect(emails.some(e => e.attachment?.name.endsWith('.html'))).toBe(true);
+    expect(emails.some(e => e.quote && e.verdict === 'phishing')).toBe(true);
+    expect(emails.filter(e => e.verdict === 'legit').length).toBeGreaterThanOrEqual(3);
+  });
 });
 
 describe('laboratorio de phishing: corrección', () => {
   const buzon = emails.find(e => e.id === 'buzon')!;
   const legit = emails.find(e => e.id === 'vacaciones')!;
+  const ok = (e: typeof buzon) => e.responses.find(r => r.ok)!.id;
+  const bad = (e: typeof buzon) => e.responses.find(r => !r.ok)!.id;
 
-  it('da 100 con veredicto correcto y todas las pistas', () => {
-    const r = grade(buzon, { verdict: 'phishing', marked: buzon.clues.map(c => c.zone) });
-    expect(r).toMatchObject({ correct: true, missed: [], falseAlarms: [], points: 100 });
+  it('da 100 con clasificación, todos los indicadores y la respuesta adecuada', () => {
+    const r = grade(buzon, {
+      verdict: 'phishing',
+      marked: buzon.clues.map(c => c.zone),
+      response: ok(buzon),
+    });
+    expect(r).toMatchObject({ correct: true, missed: [], falseAlarms: [], responseOk: true, points: 100 });
   });
 
-  it('reparte puntos por pistas encontradas y resta falsas alarmas', () => {
-    const r = grade(buzon, { verdict: 'phishing', marked: ['from', 'subject', 'link', 'link'] });
+  it('reparte 30 puntos entre indicadores y resta 10 por falsa alarma', () => {
+    const r = grade(buzon, {
+      verdict: 'phishing',
+      marked: ['from', 'subject', 'link', 'link'],
+      response: ok(buzon),
+    });
     expect(r.found).toEqual(['from', 'subject', 'link']);
-    expect(r.points).toBe(80);
-    const noisy = grade(legit, { verdict: 'legit', marked: ['from'] });
+    expect(r.points).toBe(50 + 15 + 20);
+    const noisy = grade(legit, { verdict: 'legit', marked: ['from'], response: ok(legit) });
     expect(noisy).toMatchObject({ correct: true, falseAlarms: ['from'], points: 90 });
   });
 
-  it('un veredicto equivocado nunca aprueba', () => {
-    expect(grade(buzon, { verdict: 'legit', marked: [] }).points).toBe(0);
-    expect(grade(legit, { verdict: 'phishing', marked: [] }).points).toBe(0);
+  it('una mala respuesta cuesta 20 puntos aunque la clasificación sea correcta', () => {
+    const r = grade(buzon, {
+      verdict: 'phishing',
+      marked: buzon.clues.map(c => c.zone),
+      response: bad(buzon),
+    });
+    expect(r).toMatchObject({ responseOk: false, points: 80 });
+  });
+
+  it('una clasificación equivocada nunca aprueba', () => {
+    expect(grade(buzon, { verdict: 'legit', marked: [], response: bad(buzon) }).points).toBe(0);
+    expect(grade(legit, { verdict: 'phishing', marked: [], response: bad(legit) }).points).toBe(0);
   });
 
   it('resume aciertos y promedio', () => {
     const results = [
-      grade(buzon, { verdict: 'phishing', marked: buzon.clues.map(c => c.zone) }),
+      grade(buzon, { verdict: 'phishing', marked: buzon.clues.map(c => c.zone), response: ok(buzon) }),
       grade(legit, { verdict: 'phishing', marked: [] }),
     ];
     expect(summarize(results)).toEqual({ answered: 2, correct: 1, average: 50 });
+  });
+
+  it('agrupa los indicadores encontrados por familia', () => {
+    const result = grade(buzon, { verdict: 'phishing', marked: ['from', 'link'], response: ok(buzon) });
+    const r = radar([{ email: buzon, result }]);
+    expect(r.find(x => x.kind === 'remitente')).toMatchObject({ found: 1, total: 2 });
+    expect(r.find(x => x.kind === 'enlace')).toMatchObject({ found: 1, total: 1 });
+    expect(r.reduce((t, x) => t + x.total, 0)).toBe(buzon.clues.length);
   });
 });

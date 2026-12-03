@@ -56,3 +56,23 @@ Resultados obtenidos mediante el motor, conservados en `verification/routes.json
 ## Fortalezas y recomendaciones
 
 Cada opción declara fundamento, calidad educativa (fortaleza, riesgo o compromiso) y recomendación. La evaluación selecciona únicamente las decisiones presentes en el historial y agrega dos recomendaciones generales explícitas. No hay análisis de lenguaje natural de la justificación: se conserva para revisión humana. No afirmar que una justificación técnicamente incorrecta fue validada por la herramienta.
+
+## Laboratorio de phishing
+
+Cada correo se puntúa de 0 a 100:
+
+**Puntos = 50 × clasificación correcta + 30 × (indicadores encontrados ÷ indicadores del correo) + 20 × respuesta adecuada − 10 × zonas marcadas sin indicador**
+
+- En un correo legítimo (sin indicadores), los 30 puntos de indicadores se otorgan si la clasificación es correcta.
+- El resultado se redondea y se limita a 0–100. Una clasificación equivocada nunca aprueba: como máximo suma 20 por la respuesta, menos las falsas alarmas.
+- La media del laboratorio es el promedio redondeado de los diez correos.
+
+| Ejemplo (correo del buzón, 6 indicadores) | Puntos |
+|---|---:|
+| Clasificación correcta, 6 indicadores, respuesta adecuada | 100 |
+| Clasificación correcta, 3 indicadores, respuesta adecuada | 85 |
+| Clasificación correcta, 6 indicadores, respuesta inadecuada | 80 |
+| Correo legítimo bien clasificado con una zona marcada de más | 90 |
+| Clasificación equivocada | 0 |
+
+Las familias del resumen final son: remitente y dominio, urgencia y presión, enlaces y QR, adjuntos, encabezados SPF/DKIM/DMARC, y lo que te piden hacer. Estas ponderaciones son educativas y las define el proyecto.

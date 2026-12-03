@@ -17,8 +17,11 @@ Esta matriz vincula requisitos con implementación verificable. Los puntos son l
 
 | Requisito | Ubicación y comportamiento |
 |---|---|
-| Alias opcional, inicio y continuación | `Home.tsx`; no datos sensibles requeridos |
-| Nueve módulos | `App.tsx` y `Layout.tsx` |
+| Nombre del participante sin registro | `Home.tsx`, `utils/name.ts`; solo LocalStorage |
+| Constancia de finalización | `CertificateCard.tsx`, `certificateData.ts`, `certificate.ts`, `tests/certificate.test.ts` |
+| Laboratorio de phishing | `Phishing.tsx`, `phishing.ts`, `phishingEngine.ts`, `tests/phishing.test.ts` |
+| Investigación y fuentes | `09-investigacion-fundamentacion.md` |
+| Diez módulos | `App.tsx` y `Layout.tsx` |
 | 0 a 100 y valores iniciales | `types/index.ts`, `clamp`, JSON |
 | Historial de daño separado | `Snapshot.affected` frente a `Snapshot.assets` |
 | Condiciones sin código arbitrario | Operadores eq/ne/gte/lte; sin eval |
