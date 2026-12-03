@@ -121,3 +121,17 @@ Para la prueba de la ruta completa se guardó la sesión del navegador, se carg�
 - **Orden de las opciones:** en el escenario, la mejor intervención aparecía siempre en primer lugar. Ahora las opciones de cada decisión y las respuestas del laboratorio se muestran en un orden aleatorio, estable durante la partida y distinto en cada partida nueva (`src/utils/order.ts`). El motor y la puntuación no cambian. `tests/order.test.ts` comprueba que el orden es una permutación, que no cambia con la misma semilla y que la mejor opción no queda siempre en la misma posición. Total: **49/49 pruebas aprobadas**.
 - **Laboratorio de phishing:** el botón «Ver tu resumen» llevaba a una ruta inexistente; ahora desplaza la página hasta el resumen. Se añadieron avisos cuando no se marcó ninguna zona.
 - **Menú lateral:** en ventanas bajas o con zoom quedaba cortado; ahora se desplaza y se compacta.
+
+### Revisión general del 3 de diciembre de 2026
+
+Se repitió una revisión completa: tipos, formato, 49 pruebas, compilación, auditoría de dependencias y recorrido en Chrome de las diez páginas en escritorio y a 390 px de ancho, con una partida jugada mediante la interfaz (nombre, siete decisiones con justificación y confirmación), el asistente, el visor de evidencias, el After-Action Review, el diálogo de reinicio, el modo presentación y la generación de la constancia y del informe en PDF. No hubo errores de consola.
+
+| Hallazgo | Corrección |
+|---|---|
+| jsPDF 3.x con vulnerabilidad crítica según `npm audit` (no se usaban las funciones afectadas) | Actualizado a jsPDF 4.2.1 y jsPDF-AutoTable 5.0.9; `npm audit` sin vulnerabilidades; PDF regenerados y revisados |
+| Portada y tablas del informe PDF en el estilo anterior (azul marino y cian) | Paleta grafito con barra naranja, igual que la constancia |
+| After-Action Review desbordaba en móvil | Rejilla de pasos de 2 columnas en pantallas estrechas |
+| En móvil, «INC-2026-001» y «De turno» quedaban pegados | El nombre de turno se oculta en la barra superior móvil (sigue en los títulos) |
+| Enlace largo del laboratorio salía del correo en móvil | Corte de línea en cualquier punto |
+| Vista previa de la constancia se superponía en móvil | Hoja vertical con las cajas apiladas y el código en su propia línea |
+| La pestaña de la vista inexistente se titulaba «Página» | Ahora «Vista no encontrada» |

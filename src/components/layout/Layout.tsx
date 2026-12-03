@@ -48,16 +48,17 @@ export function Layout() {
   }, [presenting]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
       if (e.key.toLowerCase() !== 'p' || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      const target = e.target;
+      if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]'))
+        return;
       setPresenting(x => !x);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
   useEffect(() => {
-    document.title = `${nav.find(n => n.to === location.pathname)?.label ?? 'Página'} · Cyber Crisis RD`;
+    document.title = `${nav.find(n => n.to === location.pathname)?.label ?? 'Vista no encontrada'} · Cyber Crisis RD`;
     window.scrollTo(0, 0);
   }, [location.pathname]);
   return (

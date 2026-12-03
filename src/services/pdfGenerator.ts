@@ -43,7 +43,7 @@ export function createPdf(s: Scenario, session: Session, generatedAt = new Date(
       doc.addPage();
       y = 28;
     }
-    doc.setTextColor(15, 71, 103);
+    doc.setTextColor(24, 25, 27);
     doc.setFont('helvetica', 'bold');
     text(t, 15);
     doc.setFont('helvetica', 'normal');
@@ -56,8 +56,8 @@ export function createPdf(s: Scenario, session: Session, generatedAt = new Date(
       body: body.map(row => row.map(clean)),
       margin: { top: 26, bottom: 22, left: 18, right: 18 },
       styles: { fontSize: 8, cellPadding: 3, overflow: 'linebreak' },
-      headStyles: { fillColor: [21, 47, 67] },
-      alternateRowStyles: { fillColor: [241, 245, 249] },
+      headStyles: { fillColor: [34, 36, 39], textColor: [239, 240, 241] },
+      alternateRowStyles: { fillColor: [244, 244, 245] },
       rowPageBreak: 'avoid',
       didDrawPage: () => {},
     });
@@ -70,16 +70,23 @@ export function createPdf(s: Scenario, session: Session, generatedAt = new Date(
         }
       ).lastAutoTable.finalY + 10;
   };
-  doc.setFillColor(11, 17, 27);
+  // Portada en la paleta de la aplicación: grafito con la barra naranja de seguridad.
+  doc.setFillColor(24, 25, 27);
   doc.rect(0, 0, 210, 297, 'F');
-  doc.setTextColor(56, 189, 248);
+  doc.setFillColor(255, 74, 31);
+  doc.rect(0, 0, 6, 297, 'F');
+  doc.setTextColor(156, 158, 163);
   y = 50;
-  text('PUCMM / CIBERINTELIGENCIA / GRUPO 2', 11);
+  text('PUCMM · Ciberinteligencia · Grupo 2', 11);
   y = 82;
-  text('CYBER CRISIS RD', 28);
+  doc.setTextColor(239, 240, 241);
+  doc.setFont('helvetica', 'bold');
+  text('Cyber Crisis RD', 28);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(255, 74, 31);
   text('Informe de respuesta a incidentes', 17);
   y = 123;
-  doc.setTextColor(226, 232, 240);
+  doc.setTextColor(200, 202, 205);
   text(s.metadata.university, 12);
   text('Simulador Interactivo de Gestión y Respuesta a Incidentes de Ciberseguridad', 12);
   y = 170;
@@ -200,7 +207,7 @@ export function createPdf(s: Scenario, session: Session, generatedAt = new Date(
     doc.setFontSize(8);
     doc.setTextColor(p === 1 ? 180 : 90);
     if (p > 1) {
-      doc.text('CYBER CRISIS RD / ' + s.metadata.incident, 18, 15);
+      doc.text('Cyber Crisis RD · ' + s.metadata.incident, 18, 15);
       doc.setDrawColor(210);
       doc.line(18, 19, 192, 19);
     }

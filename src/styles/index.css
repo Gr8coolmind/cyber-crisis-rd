@@ -1516,6 +1516,7 @@ dialog::backdrop {
 .mail-link {
   color: #1d4ed8;
   text-decoration: underline;
+  overflow-wrap: anywhere;
 }
 .mail-attachment {
   display: inline-flex;
@@ -1960,7 +1961,11 @@ button.response:hover {
     padding: 0 10px;
   }
   .review-steps {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* En móvil el separador se oculta: el nombre de turno ya aparece en los títulos. */
+  .topbar-analyst {
+    display: none;
   }
   .two-grid {
     gap: 14px;
@@ -2143,6 +2148,7 @@ button.response:hover {
     font-size: 21px;
   }
   .review-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
   .review-steps button {
@@ -2633,5 +2639,37 @@ html[data-present] main {
   }
   .sidebar-bottom p {
     margin: 8px 10px;
+  }
+}
+/* Constancia en pantallas estrechas: la hoja deja de ser apaisada y el código va en su propia línea. */
+@media (max-width: 600px) {
+  .cert-sheet {
+    aspect-ratio: auto;
+    padding: 24px 20px 24px 32px;
+  }
+  .cert-bar {
+    width: 8px;
+  }
+  .cert-heading {
+    font-size: 26px;
+  }
+  .cert-name {
+    font-size: 24px;
+    white-space: normal;
+  }
+  .cert-scenario {
+    font-size: 15px;
+  }
+  .cert-boxes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cert-boxes div {
+    min-height: 0;
+    padding: 10px 12px;
+  }
+  .cert-code {
+    position: static;
+    align-items: flex-start;
+    margin-top: 16px !important;
   }
 }
