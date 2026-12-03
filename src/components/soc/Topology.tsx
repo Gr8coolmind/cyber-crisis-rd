@@ -32,11 +32,13 @@ export function Topology({ state }: { state: Snapshot }) {
             })}
         </div>
       </div>
-      <div className="legend">
+      <ul className="legend" aria-label="Leyenda de estados">
         {['operativo', 'sospechoso', 'comprometido', 'aislado', 'en recuperación', 'recuperado'].map(s => (
-          <span key={s}>{s}</span>
+          <li key={s} className={`legend-item status-${s.replaceAll(' ', '-')}`}>
+            {s}
+          </li>
         ))}
-      </div>
+      </ul>
     </Panel>
   );
 }

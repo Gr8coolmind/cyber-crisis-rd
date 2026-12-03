@@ -620,22 +620,22 @@ footer {
   white-space: normal;
   text-align: center;
 }
-.status-comprometido {
+.asset.status-comprometido {
   border-top-color: var(--crit);
 }
-.status-sospechoso {
+.asset.status-sospechoso {
   border-top-color: var(--warn);
 }
-.status-aislado {
+.asset.status-aislado {
   border-top-color: var(--accent);
 }
-.status-aislado:before {
+.asset.status-aislado:before {
   border-left-style: dashed;
 }
-.status-en-recuperación {
+.asset.status-en-recuperación {
   border-top-color: var(--ink-2);
 }
-.status-recuperado {
+.asset.status-recuperado {
   border-top-color: var(--ok);
 }
 .legend {
@@ -646,10 +646,32 @@ footer {
   font-size: 13px;
   color: var(--ink-2);
 }
-.legend span {
-  padding: 2px 6px;
+.legend {
+  list-style: none;
+  padding: 0;
+}
+.legend .legend-item {
+  margin: 0;
+  padding: 4px 8px 4px 10px;
   border: 1px solid var(--line);
+  border-left: 3px solid var(--ok);
+  border-top-width: 1px;
   border-radius: 3px;
+}
+.legend .status-sospechoso {
+  border-left-color: var(--warn);
+}
+.legend .status-comprometido {
+  border-left-color: var(--crit);
+}
+.legend .status-aislado {
+  border-left-color: var(--accent);
+}
+.legend .status-en-recuperación {
+  border-left-color: var(--ink-2);
+}
+.legend .status-recuperado {
+  border-left-color: var(--ok);
 }
 .timeline {
   padding: 0;
@@ -1052,7 +1074,7 @@ dialog::backdrop {
 }
 .collapsed .brand-text,
 .collapsed .sidebar-label,
-.collapsed nav span,
+.collapsed .sidebar nav span,
 .collapsed .sidebar-bottom p,
 .collapsed .lab-label {
   display: none;
@@ -1060,7 +1082,7 @@ dialog::backdrop {
 .collapsed .brand {
   margin: 0 auto 38px;
 }
-.collapsed nav a {
+.collapsed .sidebar nav a {
   justify-content: center;
   padding: 14px 5px;
 }
@@ -2438,7 +2460,7 @@ html[data-present] main {
   color: var(--crit);
   background: var(--crit-tint);
 }
-.status-comprometido:after {
+.asset.status-comprometido:after {
   content: '';
   position: absolute;
   inset: -1px;
