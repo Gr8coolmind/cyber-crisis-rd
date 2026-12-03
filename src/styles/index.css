@@ -2569,3 +2569,17 @@ html[data-present] main {
 .phish-end:focus {
   outline: none;
 }
+.verdict-hint {
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--accent-tint);
+  padding: 12px 14px;
+}
+.radar-empty {
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--accent-tint);
+  padding: 12px 14px;
+  margin: 0 0 16px;
+  max-width: 820px;
+}

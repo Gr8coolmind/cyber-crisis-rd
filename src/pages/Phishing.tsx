@@ -267,6 +267,12 @@ export default function Phishing() {
                 <strong>{answer.marked.length}</strong>{' '}
                 {answer.marked.length === 1 ? 'zona marcada' : 'zonas marcadas'}
               </p>
+              {answer.marked.length === 0 && (
+                <p className="verdict-hint">
+                  Haz clic en las partes del correo que te parezcan sospechosas para marcarlas. Si te parece
+                  legítimo, puedes clasificarlo sin marcar nada.
+                </p>
+              )}
               <p className="muted">
                 Criterio: {WEIGHTS.verdict} puntos por la clasificación, {WEIGHTS.clues} repartidos entre los
                 indicadores y {WEIGHTS.response} por la respuesta. Cada zona marcada sin indicador descuenta{' '}
@@ -341,6 +347,12 @@ export default function Phishing() {
           </div>
           <div className="radar">
             <h3>Qué indicadores detectas</h3>
+            {graded.every(g => g.result.found.length === 0) && (
+              <p className="radar-empty">
+                No marcaste ninguna zona, así que no hay indicadores contados. Repite la bandeja y haz clic
+                sobre las partes sospechosas de cada correo antes de clasificarlo: valen 30 puntos por correo.
+              </p>
+            )}
             <ul>
               {radar(graded).map(r => (
                 <li key={r.kind}>
