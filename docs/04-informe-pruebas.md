@@ -4,6 +4,8 @@ Fecha: 24 de noviembre de 2026. Ejecutor: agente de programación, en Windows, N
 
 Resultado final registrado: **30/30 pruebas aprobadas, 0 fallos**.
 
+Actualización v1.1.0 (2 de diciembre de 2026, mismo tipo de ejecutor): **42/42 pruebas aprobadas, 0 fallos**. Se añadieron `tests/phishing.test.ts` (datos del laboratorio, dominios reservados `.example`, coherencia entre pistas y zonas, corrección y resumen) y `tests/certificate.test.ts` (código de verificación determinista y PDF real de la constancia).
+
 ## Evidencia reproducible
 
 - `verification/vitest.json`: reporte máquina de la última ejecución de Vitest. Consultar sus contadores y resultados, no inferir éxito por la existencia del archivo.

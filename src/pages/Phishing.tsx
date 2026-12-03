@@ -145,7 +145,11 @@ export default function Phishing() {
               <p key={i}>
                 {para.map((seg, j) =>
                   typeof seg === 'string' ? (
-                    <span key={j}>{seg} </span>
+                    <span key={j}>
+                      {seg}
+                      {/* Dos líneas de texto seguidas (una firma) van en renglones distintos. */}
+                      {typeof para[j + 1] === 'string' ? <br /> : ' '}
+                    </span>
                   ) : (
                     <Zone key={j} {...zp(seg.zone)}>
                       {seg.text}

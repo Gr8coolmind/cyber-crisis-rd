@@ -8,7 +8,7 @@
 
 *La próxima decisión cambia el incidente.*
 
-[![Demo en vivo](https://img.shields.io/badge/demo-en%20vivo-38bdf8?style=for-the-badge&logo=githubpages&logoColor=white)](https://gr8coolmind.github.io/cyber-crisis-rd/)
+[![Demo en vivo](https://img.shields.io/badge/demo-en%20vivo-ff4a1f?style=for-the-badge&logo=githubpages&logoColor=white)](https://gr8coolmind.github.io/cyber-crisis-rd/)
 [![Deploy](https://img.shields.io/github/actions/workflow/status/Gr8coolmind/cyber-crisis-rd/deploy.yml?style=for-the-badge&label=deploy)](https://github.com/Gr8coolmind/cyber-crisis-rd/actions)
 
 ![React](https://img.shields.io/badge/React_19-20232a?style=flat-square&logo=react&logoColor=61dafb)
@@ -17,13 +17,13 @@
 ![Tailwind](https://img.shields.io/badge/Tailwind_4-0f172a?style=flat-square&logo=tailwindcss&logoColor=38bdf8)
 ![Zustand](https://img.shields.io/badge/Zustand-443e38?style=flat-square)
 ![Zod](https://img.shields.io/badge/Zod-3e67b1?style=flat-square&logo=zod&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-30%20tests-6e9f18?style=flat-square&logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-42%20tests-6e9f18?style=flat-square&logo=vitest&logoColor=white)
 ![MITRE ATT&CK](https://img.shields.io/badge/MITRE-ATT%26CK-c0392b?style=flat-square)
 ![NIST](https://img.shields.io/badge/NIST-SP%20800--61r3-1f2937?style=flat-square)
 
 <br/>
 
-<img src=".github/assets/home.png" alt="Pantalla de inicio de Cyber Crisis RD" width="100%" />
+<img src=".github/assets/home.jpg" alt="Pantalla de inicio de Cyber Crisis RD" width="100%" />
 
 </div>
 
@@ -32,6 +32,8 @@
 ## 🛡️ ¿Qué es?
 
 Asumes el rol de **analista SOC** durante un ataque de **ransomware ficticio** en *Corporación Quisqueya Digital, S.R.L.* (Santiago de los Caballeros, RD). Son **7 decisiones** en tiempo narrativo: cada intervención modifica la propagación, el impacto operativo, la preservación de evidencia y el estado de los activos, hasta llegar a uno de **3 desenlaces**.
+
+Antes del incidente, el **laboratorio de phishing** pone en tus manos la bandeja de Finanzas: seis correos ficticios para inspeccionar remitentes, enlaces, adjuntos y encabezados SPF/DKIM/DMARC. Al terminar cada escenario puedes descargar una **constancia de finalización** en PDF.
 
 > 100 % simulado: no se ejecuta malware, no se usan credenciales y no hay backend. Todo corre en tu navegador.
 
@@ -47,17 +49,15 @@ Proyecto académico · **PUCMM · Ciberinteligencia · Grupo 2** · v1.1.0
 
 ## 📸 Capturas
 
-| Centro de operaciones | Mesa de respuesta |
+| Mesa de respuesta | Laboratorio de phishing |
 |:---:|:---:|
-| <img src=".github/assets/soc.png" alt="Centro de operaciones" /> | <img src=".github/assets/simulacion.png" alt="Simulación" /> |
-| **Visor de evidencias** | **Inteligencia y MITRE ATT&CK** |
-| <img src=".github/assets/evidencias.png" alt="Evidencias" /> | <img src=".github/assets/inteligencia.png" alt="Inteligencia" /> |
+| <img src=".github/assets/simulacion.jpg" alt="Mesa de respuesta con los tres indicadores y la decisión actual" /> | <img src=".github/assets/phishing.jpg" alt="Correo de factura con pistas encontradas en verde y omitidas en rojo" /> |
 
 ## ✨ En números
 
-| 7 | 12 | 3 | 711 | 30 |
-|:---:|:---:|:---:|:---:|:---:|
-| decisiones | evidencias ficticias | desenlaces | rutas verificadas | tests automatizados |
+| 7 | 12 | 3 | 711 | 6 | 42 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| decisiones | evidencias ficticias | desenlaces | rutas verificadas | correos de phishing | tests automatizados |
 
 ## 🚀 Puesta en marcha
 
@@ -74,7 +74,7 @@ npm run dev        # http://127.0.0.1:5173
 
 | Comando | Qué hace |
 |---|---|
-| `npm test` | 30 pruebas (motor, rutas, persistencia, store, evaluación y PDF) |
+| `npm test` | 42 pruebas (motor, rutas, persistencia, store, evaluación, PDF, phishing y constancias) |
 | `npm run build` | Verificación de tipos y compilación de producción en `dist/` |
 | `npm run preview` | Sirve la compilación en `http://127.0.0.1:4173` |
 | `npm run format` | Formatea el código con Prettier |
@@ -95,7 +95,15 @@ Para exponer con proyector, pulsa **P** (o el botón de pizarra en la barra supe
 - Evaluación con prioridad de condiciones críticas, fortalezas, riesgos y recomendaciones por ruta.
 - PDF local con portada, tablas paginadas, decisiones, evidencias y referencias.
 - Asistente educativo de reglas, sin IA generativa.
+- Laboratorio de phishing: zonas marcables, destino real de cada enlace, encabezados SPF/DKIM/DMARC, retroalimentación por pista y técnica MITRE (T1566.001, T1566.002, T1656). Motor de corrección puro en `src/engine/phishingEngine.ts`.
+- Constancia de finalización en PDF para cada escenario, con un código de verificación determinista: la misma ruta produce siempre el mismo código. Es una constancia educativa, no una certificación.
 - After-Action Review con alternativas desde snapshots y estrategia de referencia.
+
+## 🎨 Diseño
+
+Grafito con un solo color de alarma, naranja de seguridad, reservado para la acción principal y lo que exige atención. Tipografía Cabinet Grotesk (Fontshare, licencia ITF Free Font) y JetBrains Mono para registros, ambas autoalojadas: la aplicación no pide nada a terceros. Sin degradados, sin etiquetas en mayúsculas espaciadas y con superficies separadas por tono en lugar de bordes.
+
+Foto de Santiago: [«Santiago de los Caballeros - Monumento a los Héroes de la Restauración 0462»](https://commons.wikimedia.org/w/index.php?curid=88744314), por Phyrexian, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), vía Wikimedia Commons.
 
 ## 🏗️ Arquitectura
 
