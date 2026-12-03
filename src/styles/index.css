@@ -107,3 +107,12 @@ button.primary:disabled{background:#1E2A44;border-color:#26365A;color:#94A3B8;op
 @media(max-width:1200px){.command-grid{display:flex;flex-direction:column;gap:0}.command-grid>.stack{display:contents}.command-grid>.stack:first-child>:last-child{order:4}}
 @media(max-width:600px){.radar-legend{position:absolute;top:100%;margin-top:8px}.radar,.hero .radar{margin-bottom:64px}.panel .radar{margin-bottom:56px}}
 main{overflow-x:clip}
+/* selector de alias */
+.alias-picker{border:0;margin:4px 0 0;padding:0}
+.alias-picker legend{font-size:14px;font-weight:600;color:#CBD5E1;margin-bottom:10px;padding:0}
+.alias-options{display:flex;flex-wrap:wrap;gap:8px}
+.alias-options label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface-2);font:13px var(--mono);color:#A5B4C8;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.alias-options label:hover{border-color:#3B4F7A;color:#E2E8F0}
+.alias-options label.selected{background:#0C2238;border-color:var(--accent);color:var(--accent)}
+.alias-options input{position:absolute;opacity:0;pointer-events:none}
+.alias-options label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}

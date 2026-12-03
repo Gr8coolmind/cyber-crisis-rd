@@ -9,10 +9,11 @@ import { RadarMap, initialAssets } from '../components/soc/RadarMap';
 const ringAssets = scenario.infrastructure.assets.filter(a => a.type !== 'Firewall');
 const compromised = ringAssets.filter(a => a.status === 'comprometido').length;
 const suspicious = ringAssets.filter(a => a.status === 'sospechoso').length;
+const aliases = ['Analista 01', 'Analista 02', 'Analista 03', 'Analista 04', 'Analista 05', 'Analista 06'];
 
 export default function Home() {
     const { session, start } = useSimulation();
-    const [alias, setAlias] = useState('');
+    const [alias, setAlias] = useState(aliases[0]);
     const [confirm, setConfirm] = useState(false);
     const navigate = useNavigate();
     const begin = () => { start(alias); navigate('/simulacion'); };
@@ -22,10 +23,10 @@ export default function Home() {
                 <p className="alert-chip"><span className="ping-dot" aria-hidden="true"/>{scenario.metadata.incident} · {compromised} comprometido · {suspicious} sospechoso de {ringAssets.length} equipos</p>
                 <h1>Contén el ransomware antes de que cruce la red<span>.</span></h1>
                 <p className="hero-lead">{scenario.metadata.company}, {scenario.metadata.location}, 08:15. Asume el rol de analista SOC: tus 7 decisiones redibujan este mapa, qué se aísla, qué se pierde y qué evidencia sobrevive.</p>
-                <label className="field">
-                    <span>Alias del participante <span className="muted">(opcional, no uses datos reales)</span></span>
-                    <input maxLength={60} value={alias} onChange={e => setAlias(e.target.value)} placeholder="Ej.: Analista 02"/>
-                </label>
+                <fieldset className="alias-picker">
+                    <legend>Elige tu alias de analista</legend>
+                    <div className="alias-options">{aliases.map(a => <label key={a} className={alias === a ? 'selected' : ''}><input type="radio" name="alias" value={a} checked={alias === a} onChange={() => setAlias(a)}/>{a}</label>)}</div>
+                </fieldset>
                 <div className="actions">
                     <button className="primary hud" onClick={() => session ? setConfirm(true) : begin()}>Entrar al mando <ArrowRight size={17}/></button>
                     {session && <Link className="button" to="/simulacion">Continuar sesión · {session.current.decisions}/7</Link>}
