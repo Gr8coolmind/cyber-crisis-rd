@@ -6,6 +6,7 @@ import { useSimulation } from '../../store/simulationStore';
 import { optionsFor } from '../../engine/simulationEngine';
 import { Panel, Badge } from '../ui/Primitives';
 import { firstName } from '../../utils/name';
+import { orderSeed, shuffled } from '../../utils/order';
 export function DecisionPanel() {
   const { session, act } = useSimulation();
   const [selected, setSelected] = useState('');
@@ -27,7 +28,7 @@ export function DecisionPanel() {
         </Link>
       </Panel>
     );
-  const choices = optionsFor(scenario, state);
+  const choices = shuffled(optionsFor(scenario, state), c => c.option.id, orderSeed(), node.id);
   const chosen = choices.find(c => c.option.id === selected && c.enabled);
   const latest = session.history.at(-1);
   return (

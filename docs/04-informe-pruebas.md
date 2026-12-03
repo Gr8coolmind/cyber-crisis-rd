@@ -80,7 +80,7 @@ Ejecutor: Claude Code (agente de programación), Windows 11, Node 24. Fecha: 2 d
 
 | Comprobación | Comando o método | Resultado |
 |---|---|---|
-| Pruebas automatizadas | `npm test -- --reporter=json --outputFile=docs/verification/vitest.json` | 47/47 aprobadas, 7 archivos |
+| Pruebas automatizadas | `npm test -- --reporter=json --outputFile=docs/verification/vitest.json` | 49/49 aprobadas, 8 archivos |
 | Tipos | `npm run typecheck` | Sin errores |
 | Formato | `npm run format:check` | Todos los archivos conformes |
 | Compilación | `npm run build` | Completada |
@@ -115,3 +115,9 @@ Para la prueba de la ruta completa se guardó la sesión del navegador, se carg�
 1. La gráfica de evolución con una sola decisión mostraba puntos sueltos sin eje temporal: se fijó el dominio Inicio–D7 y se añadió un texto guía.
 2. La vista previa de la constancia usaba unidades `cqw` medidas sobre la caja de contenido del propio contenedor y salía pequeña: el relleno pasó a porcentajes y se reescalaron las fuentes.
 3. El servidor de desarrollo sirvió un módulo antiguo tras varios cambios en caliente: se reinició con `--force`. No afectó a la compilación de producción.
+
+### Actualización del 3 de diciembre de 2026
+
+- **Orden de las opciones:** en el escenario, la mejor intervención aparecía siempre en primer lugar. Ahora las opciones de cada decisión y las respuestas del laboratorio se muestran en un orden aleatorio, estable durante la partida y distinto en cada partida nueva (`src/utils/order.ts`). El motor y la puntuación no cambian. `tests/order.test.ts` comprueba que el orden es una permutación, que no cambia con la misma semilla y que la mejor opción no queda siempre en la misma posición. Total: **49/49 pruebas aprobadas**.
+- **Laboratorio de phishing:** el botón «Ver tu resumen» llevaba a una ruta inexistente; ahora desplaza la página hasta el resumen. Se añadieron avisos cuando no se marcó ninguna zona.
+- **Menú lateral:** en ventanas bajas o con zoom quedaba cortado; ahora se desplaza y se compacta.

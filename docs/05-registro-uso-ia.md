@@ -56,7 +56,7 @@ Herramienta: **Claude Code** (Anthropic), modelo Claude Opus 5.5, en el equipo d
 
 ### Mecanismos de validación
 
-1. **Automáticos:** TypeScript estricto, 47 pruebas de Vitest, Prettier y compilación de Vite en cada cambio, y CI en GitHub.
+1. **Automáticos:** TypeScript estricto, 49 pruebas de Vitest, Prettier y compilación de Vite en cada cambio, y CI en GitHub.
 2. **Datos verificables por prueba:** dominios `.example`, IP de documentación, una sola respuesta adecuada por correo, pistas que apuntan a zonas existentes.
 3. **Revisión visual:** el agente abrió la aplicación en Chrome y revisó cada pantalla modificada; un inspector de diseño midió tipografía, contraste y desbordes en tres anchos de pantalla.
 4. **PDF:** las constancias y el informe se generaron realmente y se renderizaron para inspección.

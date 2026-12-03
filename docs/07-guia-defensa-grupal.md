@@ -14,7 +14,7 @@ Abrir la versión publicada (<https://gr8coolmind.github.io/cyber-crisis-rd/>) o
 | 6–7 min | Laboratorio de phishing | Un correo: marcar, ver destino real y encabezados, clasificar, responder |
 | 7–9 min | Seguridad y trazabilidad | before/after, pérdida de memoria, restauración bloqueada |
 | 9–11 min | Evaluación y revisión | Fórmula, tres desenlaces, contrafactual desde snapshot |
-| 11–13 min | Informe, constancia y validación | Vista previa y PDF de la constancia, informe PDF, 47 pruebas y rutas exhaustivas |
+| 11–13 min | Informe, constancia y validación | Vista previa y PDF de la constancia, informe PDF, 49 pruebas y rutas exhaustivas |
 | 13–15 min | Limitaciones, uso de IA y preguntas | Registro de IA, revisiones humanas pendientes |
 
 Para mostrar dos rutas, finalizar una y descargar su PDF antes de reiniciar. No editar LocalStorage en vivo para simular resultados. Si el tiempo de exposición es corto, usar los resultados reproducibles documentados y aclarar que proceden de pruebas automatizadas.

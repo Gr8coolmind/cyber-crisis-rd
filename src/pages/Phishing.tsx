@@ -7,6 +7,7 @@ import { grade, radar, summarize, WEIGHTS, type PhishingResult } from '../engine
 import { PageHeading } from '../components/ui/Primitives';
 import { CertificateCard } from '../components/certificate/CertificateCard';
 import { phishingCertificate } from '../services/certificateData';
+import { orderSeed, reseedOrder, shuffled } from '../utils/order';
 
 type Answer = { marked: string[]; verdict?: Verdict; response?: string; result?: PhishingResult };
 type Answers = Record<string, Answer>;
@@ -14,11 +15,9 @@ type Answers = Record<string, Answer>;
 const authLabel = { pass: 'pass', fail: 'fail', softfail: 'softfail', none: 'none' } as const;
 const authWord = { pass: 'correcto', fail: 'fallido', softfail: 'dudoso', none: 'sin firma' } as const;
 
-/** Hash corto y estable: ordena las respuestas sin que la correcta quede siempre primera. */
+/** Hash corto y estable: dibuja el patrón del QR ilustrativo. */
 const hash = (t: string) =>
   [...t].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
-const ordered = (email: Email) =>
-  [...email.responses].sort((a, b) => hash(email.id + a.id) - hash(email.id + b.id));
 
 export default function Phishing() {
   const [current, setCurrent] = useState(emails[0].id);
@@ -26,6 +25,7 @@ export default function Phishing() {
   const [hoverLink, setHoverLink] = useState(false);
   const sessionName = useSimulation(st => st.session?.alias ?? '');
   const [name, setName] = useState(sessionName);
+  const [seed, setSeed] = useState(orderSeed);
   const email = emails.find(e => e.id === current)!;
   const answer = answers[email.id] ?? { marked: [] };
   const done = Boolean(answer.result);
@@ -296,7 +296,7 @@ export default function Phishing() {
               </p>
               <fieldset className="responses">
                 <legend>¿Qué haces ahora?</legend>
-                {ordered(email).map(r => (
+                {shuffled(email.responses, r => r.id, seed, email.id).map(r => (
                   <button key={r.id} className="response" onClick={() => respond(r.id)}>
                     {r.text}
                   </button>
@@ -389,6 +389,7 @@ export default function Phishing() {
             <button
               onClick={() => {
                 setAnswers({});
+                setSeed(reseedOrder());
                 open(emails[0].id);
                 window.scrollTo({ top: 0 });
               }}

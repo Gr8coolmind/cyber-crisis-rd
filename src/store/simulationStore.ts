@@ -3,6 +3,7 @@ import type { Session } from '../types';
 import { scenario } from '../scenarios';
 import { createSession, decide } from '../engine/simulationEngine';
 import { restore, serialize, STORAGE_KEY } from '../utils/persistence';
+import { reseedOrder } from '../utils/order';
 interface Store {
   session: Session | null;
   error: string | null;
@@ -40,6 +41,7 @@ export const useSimulation = create<Store>((set, get) => ({
   ...load(),
   start: alias => {
     const session = createSession(scenario, alias);
+    reseedOrder();
     set({ session, ...persist(session) });
   },
   act: (id, reason, expected) => {

@@ -17,7 +17,7 @@
 ![Tailwind](https://img.shields.io/badge/Tailwind_4-0f172a?style=flat-square&logo=tailwindcss&logoColor=38bdf8)
 ![Zustand](https://img.shields.io/badge/Zustand-443e38?style=flat-square)
 ![Zod](https://img.shields.io/badge/Zod-3e67b1?style=flat-square&logo=zod&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-47%20tests-6e9f18?style=flat-square&logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-49%20tests-6e9f18?style=flat-square&logo=vitest&logoColor=white)
 ![MITRE ATT&CK](https://img.shields.io/badge/MITRE-ATT%26CK-c0392b?style=flat-square)
 ![NIST](https://img.shields.io/badge/NIST-SP%20800--61r3-1f2937?style=flat-square)
 
@@ -55,7 +55,7 @@ Proyecto académico · **PUCMM · Ciberinteligencia · Grupo 2** · v1.2.0
 
 ## ✨ En números
 
-| 7 | 12 | 3 | 711 | 10 | 47 |
+| 7 | 12 | 3 | 711 | 10 | 49 |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | decisiones | evidencias ficticias | desenlaces | rutas verificadas | correos de phishing | tests automatizados |
 
@@ -74,7 +74,7 @@ npm run dev        # http://127.0.0.1:5173
 
 | Comando | Qué hace |
 |---|---|
-| `npm test` | 47 pruebas (motor, rutas, persistencia, store, evaluación, PDF, phishing y constancias) |
+| `npm test` | 49 pruebas (motor, rutas, persistencia, store, evaluación, PDF, phishing, constancias y orden de opciones) |
 | `npm run build` | Verificación de tipos y compilación de producción en `dist/` |
 | `npm run preview` | Sirve la compilación en `http://127.0.0.1:4173` |
 | `npm run format` | Formatea el código con Prettier |
