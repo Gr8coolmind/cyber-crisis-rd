@@ -314,15 +314,22 @@ export default function Phishing() {
                 Siguiente correo <ArrowRight size={18} />
               </button>
             ) : (
-              <a className="button primary" href="#phish-end">
+              <button
+                className="primary"
+                onClick={() => {
+                  const end = document.getElementById('phish-end');
+                  end?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  end?.focus({ preventScroll: true });
+                }}
+              >
                 Ver tu resumen <ArrowRight size={18} />
-              </a>
+              </button>
             ))}
         </aside>
       </div>
 
       {finished && certificate && (
-        <section className="phish-end" id="phish-end" aria-labelledby="phish-end-title">
+        <section className="phish-end" id="phish-end" tabIndex={-1} aria-labelledby="phish-end-title">
           <div className="phish-end-head">
             <h2 id="phish-end-title">
               {summary.correct} de {emails.length} correos bien clasificados

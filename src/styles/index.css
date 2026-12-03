@@ -2566,3 +2566,6 @@ html[data-present] main {
     scroll-behavior: auto !important;
   }
 }
+.phish-end:focus {
+  outline: none;
+}
