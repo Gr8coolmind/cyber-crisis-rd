@@ -19,6 +19,7 @@ import {
   TriangleAlert,
   X,
   Presentation,
+  MailWarning,
 } from 'lucide-react';
 import { useSimulation } from '../../store/simulationStore';
 import { narrativeTime } from '../../engine/eventEngine';
@@ -28,6 +29,7 @@ const nav = [
   { to: '/simulacion', label: 'Simulación de incidentes', icon: GitBranch },
   { to: '/evidencias', label: 'Visor de evidencias', icon: Fingerprint },
   { to: '/inteligencia', label: 'Inteligencia y MITRE', icon: ScanSearch },
+  { to: '/phishing', label: 'Laboratorio de phishing', icon: MailWarning },
   { to: '/asistente', label: 'Asistente SOC', icon: MessagesSquare },
   { to: '/revision', label: 'After-Action Review', icon: History },
   { to: '/informe', label: 'Informe final', icon: FileChartColumn },
@@ -77,12 +79,12 @@ export function Layout() {
           </div>
           <div className="brand-text">
             <strong>
-              CYBER CRISIS<span> RD</span>
+              Cyber Crisis<span> RD</span>
             </strong>
-            <small>SIMULADOR DE INCIDENTES</small>
+            <small>Simulador de incidentes</small>
           </div>
         </NavLink>
-        <div className="sidebar-label">ESPACIO DE TRABAJO</div>
+        <div className="sidebar-label">Espacio de trabajo</div>
         <nav aria-label="Navegación principal">
           {nav.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end={to === '/'} aria-label={label} title={label}>
@@ -93,7 +95,7 @@ export function Layout() {
         </nav>
         <div className="sidebar-bottom">
           <div className="lab-label">
-            <span className="status-dot" /> LABORATORIO LOCAL
+            <span className="status-dot" /> Laboratorio local
           </div>
           <p>
             PUCMM · Grupo 2<br />
@@ -118,9 +120,9 @@ export function Layout() {
       <div className="workspace">
         <header className="topbar">
           <div>
-            <span className="topbar-title">ENTORNO SIMULADO</span>
+            <span className="topbar-title">Entorno simulado</span>
             <span className="topbar-separator">/</span>
-            <span className="mono">INC-2026-001</span>
+            <span className="topbar-incident">INC-2026-001</span>
           </div>
           <div className="topbar-right">
             <span className="clock">
@@ -165,8 +167,8 @@ export function Layout() {
           <Outlet />
         </main>
         <footer>
-          CYBER CRISIS RD <span>PUCMM · Ciberinteligencia · Grupo 2</span>
-          <span>100% simulado / datos locales</span>
+          Cyber Crisis RD <span>PUCMM · Ciberinteligencia · Grupo 2</span>
+          <span>100 % simulado / datos locales</span>
         </footer>
       </div>
       <dialog ref={dialog} className="reset-dialog">

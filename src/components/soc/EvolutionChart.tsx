@@ -13,17 +13,17 @@ export function EvolutionChart({ session }: { session: Session }) {
       <div className="chart" aria-label="Evolución real de propagación, impacto y preservación">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 12, right: 16, left: -18, bottom: 0 }}>
-            <CartesianGrid stroke="#263449" strokeDasharray="3 5" vertical={false} />
-            <XAxis dataKey="time" stroke="#8c9caf" fontSize={11} />
-            <YAxis domain={[0, 100]} stroke="#8c9caf" fontSize={11} />
-            <Tooltip contentStyle={{ background: '#111827', border: '1px solid #263449', borderRadius: 8 }} />
+            <CartesianGrid stroke="#2c2e32" strokeDasharray="3 5" vertical={false} />
+            <XAxis dataKey="time" stroke="#9c9ea3" fontSize={11} />
+            <YAxis domain={[0, 100]} stroke="#9c9ea3" fontSize={11} />
+            <Tooltip contentStyle={{ background: '#222427', border: '0', borderRadius: 8 }} />
             <Legend />
             <Line
               isAnimationActive={false}
               type="linear"
               dataKey="propagation"
               name="Propagación"
-              stroke="#EF4444"
+              stroke="#E5484D"
               strokeWidth={2}
               dot={{ r: 3 }}
             />
@@ -32,7 +32,7 @@ export function EvolutionChart({ session }: { session: Session }) {
               type="linear"
               dataKey="impact"
               name="Impacto"
-              stroke="#F59E0B"
+              stroke="#F0B23E"
               strokeWidth={2}
               dot={{ r: 3 }}
             />
@@ -41,7 +41,7 @@ export function EvolutionChart({ session }: { session: Session }) {
               type="linear"
               dataKey="evidence"
               name="Preservación"
-              stroke="#38BDF8"
+              stroke="#46C58A"
               strokeWidth={2}
               dot={{ r: 3 }}
             />

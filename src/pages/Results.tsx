@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Download, ArrowRight } from 'lucide-react';
+import { Download, ArrowRight, Award } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { scenario } from '../scenarios';
 import { useSimulation } from '../store/simulationStore';
@@ -26,10 +26,19 @@ export default function Results() {
       setBusy(false);
     }
   }
+  async function downloadCertificate() {
+    if (!session) return;
+    setError('');
+    try {
+      const c = await import('../services/certificate');
+      c.downloadCertificate(c.ransomwareCertificate(scenario, session), 'Constancia-Cyber-Crisis-RD.pdf');
+    } catch {
+      setError('No se pudo generar la constancia. Vuelve a intentarlo.');
+    }
+  }
   return (
     <>
       <PageHeading
-        eyebrow="EVALUACIÓN / INFORME DEL INCIDENTE"
         title={done ? 'El resultado de tus decisiones' : 'Informe provisional'}
         description={
           done
@@ -37,10 +46,17 @@ export default function Results() {
             : 'Completa siete decisiones para obtener el desenlace definitivo.'
         }
         action={
-          <button className="primary" onClick={download} disabled={busy}>
-            <Download size={17} />
-            {busy ? 'Generando…' : 'Descargar PDF'}
-          </button>
+          <div className="actions">
+            {done && (
+              <button className="primary" onClick={downloadCertificate}>
+                <Award size={17} /> Descargar constancia
+              </button>
+            )}
+            <button onClick={download} disabled={busy}>
+              <Download size={17} />
+              {busy ? 'Generando…' : 'Informe PDF'}
+            </button>
+          </div>
         }
       />
       {error && (

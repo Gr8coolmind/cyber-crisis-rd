@@ -4,7 +4,6 @@ export default function About() {
   return (
     <>
       <PageHeading
-        eyebrow="PROYECTO ACADÉMICO / VERSIÓN 1.1.0"
         title="Cyber Crisis RD"
         description="Simulador Interactivo de Gestión y Respuesta a Incidentes de Ciberseguridad."
       />

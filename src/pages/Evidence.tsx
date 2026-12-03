@@ -20,7 +20,6 @@ export default function Evidence() {
   return (
     <>
       <PageHeading
-        eyebrow="INVESTIGACIÓN / REPOSITORIO FORENSE"
         title="Visor de evidencias"
         description={`${evidence.length} disponibles · ${state.lost.length} perdidas · registros exclusivamente ficticios`}
       />

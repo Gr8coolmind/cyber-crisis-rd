@@ -32,7 +32,6 @@ export default function Review() {
   return (
     <>
       <PageHeading
-        eyebrow="AFTER-ACTION REVIEW / APRENDER DE LA RESPUESTA"
         title="Reconstruye el momento de decisión"
         description="Las alternativas usan una copia del estado histórico y el mismo motor. Tu sesión original permanece intacta."
       />
@@ -55,7 +54,7 @@ export default function Review() {
       <Panel
         title={`${index + 1}. ${h.title}`}
         tag={
-          <Badge tone={h.quality === 'risk' ? 'red' : 'cyan'}>
+          <Badge tone={h.quality === 'risk' ? 'red' : 'accent'}>
             {h.quality === 'risk' ? 'Momento de riesgo' : 'Decisión registrada'}
           </Badge>
         }

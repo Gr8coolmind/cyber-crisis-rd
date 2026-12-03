@@ -6,7 +6,6 @@ export default function Assistant() {
   return session ? (
     <>
       <PageHeading
-        eyebrow="APOYO / APRENDIZAJE CONTEXTUAL"
         title="Consulta al asistente SOC"
         description="Pistas basadas en el estado actual, conceptos técnicos e interpretación de evidencias disponibles."
       />

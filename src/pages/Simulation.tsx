@@ -9,7 +9,6 @@ export default function Simulation() {
   return (
     <>
       <PageHeading
-        eyebrow="SIMULACIÓN / MESA DE RESPUESTA"
         title="Cada intervención deja una huella"
         description="Investiga, decide y registra tu justificación. El reloj es narrativo; no hay penalización por leer."
       />

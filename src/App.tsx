@@ -11,6 +11,7 @@ const Assistant = lazy(() => import('./pages/Assistant'));
 const Results = lazy(() => import('./pages/Results'));
 const Review = lazy(() => import('./pages/Review'));
 const About = lazy(() => import('./pages/About'));
+const Phishing = lazy(() => import('./pages/Phishing'));
 export default function App() {
   return (
     <ErrorBoundary>
@@ -29,6 +30,7 @@ export default function App() {
               <Route path="simulacion" element={<Simulation />} />
               <Route path="evidencias" element={<Evidence />} />
               <Route path="inteligencia" element={<ThreatIntelligence />} />
+              <Route path="phishing" element={<Phishing />} />
               <Route path="asistente" element={<Assistant />} />
               <Route path="revision" element={<Review />} />
               <Route path="informe" element={<Results />} />

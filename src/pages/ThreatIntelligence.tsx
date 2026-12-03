@@ -8,7 +8,6 @@ export default function ThreatIntelligence() {
   return (
     <>
       <PageHeading
-        eyebrow="INTELIGENCIA / MITRE ATT&CK"
         title="De la evidencia a la técnica"
         description="Una asociación describe comportamiento; no identifica automáticamente un actor ni una familia de ransomware."
       />

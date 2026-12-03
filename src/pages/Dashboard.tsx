@@ -17,7 +17,6 @@ export default function Dashboard() {
   return (
     <>
       <PageHeading
-        eyebrow="CENTRO DE OPERACIONES / INC-2026-001"
         title="Vista del incidente"
         description="Quisqueya Digital · Ransomware · Santiago de los Caballeros"
         action={

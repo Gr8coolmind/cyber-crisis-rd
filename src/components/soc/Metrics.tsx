@@ -19,7 +19,7 @@ const fields = [
     key: 'evidence',
     label: 'Preservación',
     icon: Fingerprint,
-    tone: 'cyan',
+    tone: 'green',
     hint: 'Calidad de la evidencia conservada',
   },
 ] as const;

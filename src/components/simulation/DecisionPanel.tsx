@@ -32,7 +32,7 @@ export function DecisionPanel() {
     <Panel
       className="decision-panel"
       title="Situación actual"
-      tag={<Badge tone="cyan">Decisión {node.stage} / 7</Badge>}
+      tag={<Badge tone="accent">Decisión {node.stage} / 7</Badge>}
     >
       <h3>{node.title}</h3>
       <p>{node.narrative}</p>
