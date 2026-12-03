@@ -35,7 +35,7 @@ Asumes el rol de **analista SOC** durante un ataque de **ransomware ficticio** e
 
 > 100 % simulado: no se ejecuta malware, no se usan credenciales y no hay backend. Todo corre en tu navegador.
 
-Proyecto académico · **PUCMM · Ciberinteligencia · Grupo 2** · v1.0.0
+Proyecto académico · **PUCMM · Ciberinteligencia · Grupo 2** · v1.1.0
 
 <table>
 <tr>
@@ -65,25 +65,29 @@ Proyecto académico · **PUCMM · Ciberinteligencia · Grupo 2** · v1.0.0
 - Navegador moderno con JavaScript. LocalStorage habilitado para conservar sesiones.
 - Internet solo para instalar dependencias y abrir referencias externas. El uso del simulador no consume servicios externos.
 
-```powershell
-cd C:\Users\mrjjm\Documents\cyber-crisis-rd
-npm.cmd ci
-npm.cmd run dev
+```bash
+git clone https://github.com/Gr8coolmind/cyber-crisis-rd.git
+cd cyber-crisis-rd
+npm ci
+npm run dev        # http://127.0.0.1:5173
 ```
 
-Abrir la dirección que indique Vite, normalmente `http://127.0.0.1:5173`. En Linux/macOS se puede usar `npm` en lugar de `npm.cmd`.
+| Comando | Qué hace |
+|---|---|
+| `npm test` | 30 pruebas (motor, rutas, persistencia, store, evaluación y PDF) |
+| `npm run build` | Verificación de tipos y compilación de producción en `dist/` |
+| `npm run preview` | Sirve la compilación en `http://127.0.0.1:4173` |
+| `npm run format` | Formatea el código con Prettier |
 
-```powershell
-npm.cmd test
-npm.cmd run build
-npm.cmd run preview -- --port 4173
-```
+En Windows con PowerShell restringido, usar `npm.cmd` en lugar de `npm`.
 
-La previsualización de producción estará en `http://127.0.0.1:4173`. `--configLoader native` evita que el empaquetador de configuración inspeccione carpetas superiores restringidas. Requiere Node compatible con TypeScript nativo. En esta sesión restringida, el optimizador de dependencias del servidor de desarrollo no pudo enumerar una carpeta superior; la compilación y la previsualización de producción sí funcionaron. Si sucede lo mismo, usar `build` y `preview`; no desactivar protecciones del sistema.
+### 🎤 Modo presentación
+
+Para exponer con proyector, pulsa **P** (o el botón de pizarra en la barra superior): toda la interfaz se amplía un 20 % y la preferencia se recuerda en el navegador. Vuelve a pulsar **P** para salir.
 
 ## 🧩 Funciones
 
-- Nueve módulos navegables; diseño oscuro y adaptable, menú compacto, ayudas de teclado y estados explícitos.
+- Nueve módulos navegables; diseño oscuro y adaptable, menú compacto, ayudas de teclado, estados explícitos y modo presentación.
 - Motor puro separado del JSON, operadores declarativos, bloqueo de alternativas y reproducción determinista.
 - Doce evidencias ficticias; pérdida irreversible de artefactos, registros y asociaciones MITRE diferenciadas por confianza.
 - Dashboard, topología, historial y gráficos derivados de la sesión.
@@ -114,8 +118,8 @@ flowchart LR
 
 `tests/` contiene validación, motor, rutas, límites, persistencia, store, evaluación, alternativas históricas y generación real de PDF. La búsqueda exhaustiva recorre **711 rutas habilitadas**. Los resultados reproducibles se escriben en `docs/verification/routes.json` y el ejemplo PDF en `output/pdf/`.
 
-```powershell
-npm.cmd test -- --reporter=json --outputFile=docs/verification/vitest.json
+```bash
+npm test -- --reporter=json --outputFile=docs/verification/vitest.json
 ```
 
 El PDF de ejemplo corresponde a la ruta automatizada de referencia, no a una participación humana. Ver [informe de pruebas](docs/04-informe-pruebas.md) para evidencias y límites de verificación.

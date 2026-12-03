@@ -1,0 +1,8 @@
+dist
+node_modules
+output
+docs
+package-lock.json
+src/scenarios/ransomware.json
+*.md
+.github
