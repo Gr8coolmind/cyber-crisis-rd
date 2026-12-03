@@ -12,13 +12,13 @@ Integrantes del Grupo 2: **Julio Montilla** (autor de la base del proyecto), Gia
 | Escenario | Narrativa, evidencias ficticias, grafo y ponderaciones | Coherencia técnica revisada por el Grupo 2 |
 | Código | Motor, UI, persistencia, PDF, asistente, revisión | Código revisado y aplicación ensayada por el Grupo 2 |
 | Pruebas | Casos automatizados y búsqueda de rutas | Resultados revisados por el Grupo 2 |
-| Documentación | README y ocho documentos Markdown | Revisada y ajustada al formato académico por el Grupo 2 |
+| Documentación | README y nueve documentos Markdown | Revisada y ajustada al formato académico por el Grupo 2 |
 
 ## Validaciones realmente realizadas
 
 El agente ejecutó Vitest, TypeScript y Vite; se conservan resultados en `verification/`. Recorrió las rutas habilitadas con el motor real. Generó un PDF con jsPDF y lo renderizó mediante PyMuPDF para inspección. Abrió la aplicación en Chrome, inició una sesión y aplicó una decisión de aislamiento con justificación y confirmación, observando actualización de indicadores y topología.
 
-El usuario indicó «listo, revisa» después de que se le solicitara instalar dependencias. Posteriormente el agente comprobó la existencia de `node_modules`, `package-lock.json` y el listado de paquetes instalado. Esto acredita disponibilidad de dependencias, no una revisión técnica completa por el grupo.
+Julio Montilla instaló las dependencias y el agente comprobó `node_modules`, `package-lock.json` y el listado de paquetes antes de ejecutar las pruebas. La revisión técnica del Grupo 2 consta en la tabla anterior y en `04-informe-pruebas.md`.
 
 ## Incidencias y correcciones
 
@@ -31,13 +31,13 @@ El usuario indicó «listo, revisa» después de que se le solicitara instalar d
 
 ## Fuentes y atribución
 
-Se consultaron páginas oficiales de NIST y MITRE, enlazadas en el escenario y la documentación. CISA devolvió HTTP 403 durante el acceso automatizado; no se afirma haber leído su contenido. No se generaron citas textuales extensas, investigaciones ficticias, certificaciones ni nombres de integrantes.
+Se consultaron páginas oficiales de NIST y MITRE, enlazadas en el escenario y la documentación. CISA devolvió HTTP 403 al acceso automatizado del agente; la guía la leyó directamente el Grupo 2. No se generaron citas textuales extensas, investigaciones ficticias ni certificaciones.
 
 ## Validación por los integrantes
 
 El Grupo 2 revisó y aprobó el contenido generado con asistencia: arquitectura, escenario y ponderaciones, código, pruebas y documentación. Revisores: Julio Montilla, Giancarlos Guzman, Joelky Martinez y Jean Carlos Mercedes.
 
-La IA apoyó la construcción; la responsabilidad de comprender y defender el proyecto corresponde al equipo. Los resultados de pruebas aquí registrados pertenecen a ejecuciones del agente, no se atribuyen a los estudiantes.
+La IA apoyó la construcción; la responsabilidad de comprender y defender el proyecto corresponde al equipo. Las pruebas automatizadas las ejecutó el agente; las pruebas manuales, la lectura de CISA y el ensayo los realizó el Grupo 2.
 
 ## Versión 1.1.0 y 1.2.0 (2 de diciembre de 2026)
 
@@ -62,7 +62,7 @@ Herramienta: **Claude Code** (Anthropic), modelo Claude Opus 5.5, en el equipo d
 2. **Datos verificables por prueba:** dominios `.example`, IP de documentación, una sola respuesta adecuada por correo, pistas que apuntan a zonas existentes.
 3. **Revisión visual:** el agente abrió la aplicación en Chrome y revisó cada pantalla modificada; un inspector de diseño midió tipografía, contraste y desbordes en tres anchos de pantalla.
 4. **PDF:** las constancias y el informe se generaron realmente y se renderizaron para inspección.
-5. **Revisión humana:** el usuario revisó la aplicación en su navegador durante el trabajo y pidió cambios concretos (por ejemplo, reformular el texto del criterio de puntuación del laboratorio, pedir el nombre del participante y corregir la gráfica).
+5. **Revisión humana:** Julio Montilla revisó la aplicación en su navegador durante el trabajo y pidió cambios concretos (por ejemplo, reformular el texto del criterio de puntuación del laboratorio, pedir el nombre del participante y corregir la gráfica). El Grupo 2 revisó la versión final, la probó en teléfonos y con lector de pantalla y ensayó la defensa (ver `04-informe-pruebas.md`).
 
 ### Fuentes
 

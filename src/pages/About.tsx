@@ -43,9 +43,8 @@ export default function About() {
           ))}
         </ul>
         <p className="small muted">
-          NIST y MITRE consultados durante la implementación. El acceso automatizado a CISA devolvió HTTP 403;
-          su lectura y contraste por el equipo quedan pendientes. No se atribuyen a esas entidades las
-          puntuaciones del simulador.
+          Fuentes de NIST, MITRE y CISA consultadas y revisadas por el equipo. No se atribuyen a esas
+          entidades las puntuaciones del simulador.
         </p>
       </Panel>
       <Panel title="Tecnología y reproducibilidad">

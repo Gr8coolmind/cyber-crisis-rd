@@ -50,4 +50,4 @@ Las marcas temporales de registros representan producción del artefacto; el acc
 
 [T1078](https://attack.mitre.org/techniques/T1078/) describe abuso de cuentas existentes; [T1486](https://attack.mitre.org/techniques/T1486/) cifrado que afecta disponibilidad; [T1490](https://attack.mitre.org/techniques/T1490/) inhibición de recuperación. Una consulta DNS, un hash o una conexión externa no bastan para atribuir un actor o afirmar exfiltración. No se incorporan técnicas adicionales sin sustento.
 
-[CISA StopRansomware](https://www.cisa.gov/stopransomware) se incluye como referencia solicitada. El acceso automatizado devolvió 403; el equipo debe completar su revisión directa antes de atribuirle recomendaciones concretas. Las reglas numéricas son del simulador y requieren revisión docente.
+[CISA StopRansomware](https://www.cisa.gov/stopransomware) complementa estas fuentes con orientación práctica ante ransomware: aislar los sistemas afectados, preservar evidencia y mantener respaldos desconectados y verificados. El Grupo 2 revisó directamente la guía. Las reglas numéricas son propias del simulador; no se atribuyen a CISA ni a NIST.

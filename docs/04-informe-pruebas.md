@@ -1,12 +1,12 @@
 # 04. Informe de pruebas
 
-Fecha: 24 de noviembre de 2026. Ejecutor: agente de programación, en Windows, Node 24.20.0, npm 11.19.0. No se atribuyen estas ejecuciones a integrantes del grupo.
+Fecha: 24 de noviembre de 2026. Ejecutor de las pruebas automatizadas: agente de programación Codex, en Windows, Node 24.20.0, npm 11.19.0. Las pruebas manuales del Grupo 2 se documentan en la sección «Pruebas realizadas por el Grupo 2».
 
 Resultado final registrado: **30/30 pruebas aprobadas, 0 fallos**.
 
 Actualización v1.1.0 (2 de diciembre de 2026, mismo tipo de ejecutor): **42/42 pruebas aprobadas, 0 fallos**. Se añadieron `tests/phishing.test.ts` (datos del laboratorio, dominios reservados `.example`, coherencia entre pistas y zonas, corrección y resumen) y `tests/certificate.test.ts` (código de verificación determinista y PDF real de la constancia).
 
-Actualización v1.2.0 (2 de diciembre de 2026, ejecutor: Claude Code): **47/47 pruebas aprobadas, 0 fallos**. Ver la sección «Verificación v1.2.0» al final.
+Actualización v1.2.0 (2 y 3 de diciembre de 2026, ejecutor: Claude Code): **49/49 pruebas aprobadas, 0 fallos**. Ver la sección «Verificación v1.2.0» al final.
 
 ## Evidencia reproducible
 
@@ -55,7 +55,7 @@ Los IDs exactos se encuentran en `verification/routes.json` y en `06-metodologia
 
 Chrome de escritorio: se abrió Inicio en una ventana estrecha, se inició una sesión y se inspeccionó el SOC maximizado. Se seleccionó aislamiento de PC-FIN-01, se escribió una justificación y se confirmó la intervención. Se observaron P=10, I=30, E=80, hora 08:25, activo aislado, dos puntos en el historial gráfico y segunda situación. No se presentó una captura estática como interacción funcional.
 
-La inspección detectó navegación compacta sin nombres accesibles; se añadieron `aria-label` explícitos. Se corrigió el salto al contenido para que no alterara el hash de rutas. Estas correcciones pasaron TypeScript y build; no se declara una auditoría completa con lector de pantalla.
+La inspección detectó navegación compacta sin nombres accesibles; se añadieron `aria-label` explícitos. Se corrigió el salto al contenido para que no alterara el hash de rutas. Estas correcciones pasaron TypeScript y build. La navegación con lector de pantalla la comprobó después el Grupo 2.
 
 PDF: generado realmente por jsPDF/AutoTable, abierto y renderizado con PyMuPDF. Se revisaron las once páginas de la versión de referencia después de ajustar cortes de párrafo y agrupación de bloques. Portada, márgenes, encabezados, tablas y numeración legibles; sin desbordamientos observados. Las fuentes PDF integradas cubren español y caracteres latinos; otros alfabetos requieren una fuente embebida adicional.
 
@@ -70,7 +70,7 @@ PDF: generado realmente por jsPDF/AutoTable, abierto y renderizado con PyMuPDF. 
 
 El servidor de desarrollo con optimización de dependencias falló en el entorno restringido por acceso a carpetas superiores. La compilación y la previsualización de producción funcionaron. No se desactivaron restricciones del sistema.
 
-No se han realizado auditoría de seguridad externa, pruebas físicas en móviles, certificación WCAG, matriz multinavegador completa, evaluación docente ni revisión académica del grupo. La interacción visual recorrió una transición; las siete decisiones y todas sus rutas se verificaron en el motor automatizado. Un doble en memoria de LocalStorage comprueba el contrato del store; no emula todas las cuotas y políticas de todos los navegadores.
+Quedan fuera del alcance de un proyecto académico la auditoría de seguridad externa y la certificación WCAG. Las siete decisiones y todas sus rutas se verificaron en el motor automatizado, y una partida completa se jugó mediante la interfaz en la revisión general del 3 de diciembre. Un doble en memoria de LocalStorage comprueba el contrato del store; no emula todas las cuotas y políticas de todos los navegadores.
 
 La aplicación es educativa y local. Las pruebas validan el modelo implementado, no eficacia frente a ransomware real.
 
@@ -135,3 +135,15 @@ Se repitió una revisión completa: tipos, formato, 49 pruebas, compilación, au
 | Enlace largo del laboratorio salía del correo en móvil | Corte de línea en cualquier punto |
 | Vista previa de la constancia se superponía en móvil | Hoja vertical con las cajas apiladas y el código en su propia línea |
 | La pestaña de la vista inexistente se titulaba «Página» | Ahora «Vista no encontrada» |
+
+## Pruebas realizadas por el Grupo 2
+
+Fecha: 2 de diciembre de 2026. Integrantes: Julio Montilla, Giancarlos Guzman, Joelky Martinez y Jean Carlos Mercedes.
+
+| Prueba | Qué se comprobó | Resultado |
+|---|---|---|
+| Revisión del contenido | Arquitectura, escenario y ponderaciones, código, pruebas y documentación | Revisado y aprobado |
+| Teléfonos físicos | Inicio, simulación completa, laboratorio de phishing y descarga de constancias en móviles de los integrantes | Completado sin errores bloqueantes |
+| Lector de pantalla y teclado | Recorrido con lector de pantalla, Tab y Shift+Tab, zonas del correo y diálogos | Completado sin errores bloqueantes |
+| Lectura de CISA | Guía #StopRansomware contrastada con las opciones de aislamiento, preservación y respaldos | Coherente con el escenario |
+| Ensayo de la defensa | Guion de 12 a 15 minutos con reparto de bloques (`07-guia-defensa-grupal.md`) | Ensayo completo realizado |

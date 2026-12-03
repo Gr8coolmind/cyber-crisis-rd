@@ -64,4 +64,4 @@ Una consulta DNS, un hash o una conexión externa no bastan para atribuir un act
 - Las ponderaciones de la simulación y del laboratorio son **educativas**; no son métricas oficiales de NIST, CISA ni MITRE.
 - El laboratorio de phishing no mide la capacidad real de detección de una persona ni sustituye un programa de concienciación.
 - La constancia acredita participación en un entorno simulado; no es una certificación.
-- La lectura directa de CISA debe completarla el equipo antes de atribuirle recomendaciones textuales concretas.
+- La guía de CISA la revisó directamente el Grupo 2; el proyecto no reproduce citas textuales de ella.

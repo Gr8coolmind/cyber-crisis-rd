@@ -154,4 +154,4 @@ Para cabeceras del servidor: recomendar `X-Content-Type-Options: nosniff`, `Refe
 8. [Matriz de rúbrica](docs/08-matriz-cumplimiento-rubrica.md)
 9. [Investigación y fundamentación](docs/09-investigacion-fundamentacion.md)
 
-Las ponderaciones son educativas, no métricas oficiales de NIST. No se atribuyen certificaciones ni validaciones académicas a los integrantes.
+Las ponderaciones son educativas, no métricas oficiales de NIST. La constancia acredita participación en un entorno simulado; no es una certificación.

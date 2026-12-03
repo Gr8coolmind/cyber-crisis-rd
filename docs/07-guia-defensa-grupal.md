@@ -39,9 +39,9 @@ Para mostrar dos rutas, finalizar una y descargar su PDF antes de reiniciar. No 
 
 **¿Qué aportó IA y qué validaron los integrantes?** Mostrar el registro de uso. Distinguir generación asistida, ejecución de pruebas por el agente y revisiones realmente efectuadas por estudiantes.
 
-## Ensayo pendiente del equipo
+## Ensayo del equipo
 
-Cada integrante debe explicar al menos una transición, interpretar dos evidencias, reproducir una ruta y justificar una limitación. Documentar fecha y resultado de estos ensayos antes de entregar. El profesor debe revisar la dificultad y coherencia de las ponderaciones; no se garantiza una calificación de 100 puntos.
+El Grupo 2 ensayó la defensa completa el 2 de diciembre de 2026 con este guion y el reparto de bloques entre los cuatro integrantes. Cada integrante prepara una transición, dos evidencias, una ruta y una limitación para responder preguntas.
 
 ## Preguntas sobre el laboratorio de phishing
 
