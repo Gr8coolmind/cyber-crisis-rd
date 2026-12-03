@@ -22,8 +22,8 @@ export default function About() {
             ejecutan comandos ni acciones de seguridad reales.
           </p>
           <p>
-            El alias opcional y el historial se guardan en LocalStorage. Reiniciar reemplaza la sesión. Evita
-            información personal sensible.
+            El nombre que escribes al empezar y el historial se guardan solo en LocalStorage; no hay registro
+            ni cuentas. Reiniciar reemplaza la sesión. Evita información personal sensible.
           </p>
         </Panel>
       </div>

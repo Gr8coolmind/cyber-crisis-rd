@@ -8,16 +8,18 @@ import { Topology } from '../components/soc/Topology';
 import { Timeline } from '../components/soc/Timeline';
 import { DecisionPanel } from '../components/simulation/DecisionPanel';
 import { AssistantPanel } from '../components/assistant/AssistantPanel';
+import { firstName } from '../utils/name';
 export default function Dashboard() {
   const session = useSimulation(s => s.session);
   if (!session) return <EmptySession />;
   const state = session.current;
+  const name = firstName(session.alias);
   const count = (v: string) => Object.values(state.assets).filter(x => x === v).length;
   const critical = state.metrics.propagation >= 65 || state.metrics.impact >= 75;
   return (
     <>
       <PageHeading
-        title="Vista del incidente"
+        title={name ? `${name}, el incidente es tuyo` : 'Vista del incidente'}
         description="Quisqueya Digital · Ransomware · Santiago de los Caballeros"
         action={
           <Badge tone={critical ? 'red' : 'amber'}>
@@ -25,7 +27,7 @@ export default function Dashboard() {
           </Badge>
         }
       />
-      <Metrics state={state} />
+      <Metrics state={state} previous={session.history.at(-1)?.before} />
       <div className="stat-strip">
         <div>
           <strong>{count('comprometido')}</strong>

@@ -84,7 +84,7 @@ export function createPdf(s: Scenario, session: Session, generatedAt = new Date(
   text('Simulador Interactivo de Gestión y Respuesta a Incidentes de Ciberseguridad', 12);
   y = 170;
   text(s.metadata.incident, 18);
-  text('Participante: ' + (session.alias || 'Sin alias'), 12);
+  text('Participante: ' + (session.alias || 'Sin nombre'), 12);
   text('Generado: ' + generatedAt.toLocaleString('es-DO', { timeZone: 'America/Santo_Domingo' }), 10);
   text('Estado del ejercicio: ' + session.current.status, 10);
   y = 243;

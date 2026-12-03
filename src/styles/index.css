@@ -28,6 +28,7 @@
  * El naranja es la alarma: solo marca la acción principal y lo que exige atención.
  */
 :root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
   --bg-deep: #141517;
   --bg: #18191b;
   --surface: #1c1e20;
@@ -475,7 +476,10 @@ footer {
 .meter i {
   display: block;
   height: 100%;
-  transition: width 0.25s;
+  width: 100%;
+  transform-origin: left;
+  transition: transform 0.8s var(--ease-out);
+  animation: meter-in 1s var(--ease-out) both;
 }
 .red .metric-top svg {
   color: var(--crit);
@@ -546,6 +550,7 @@ footer {
   font-size: 15px;
 }
 .chart {
+  position: relative;
   height: 252px;
   width: 100%;
   font-size: 13px;
@@ -1981,6 +1986,387 @@ html[data-present] main {
   display: flex;
   gap: 6px;
   align-items: baseline;
+}
+/* ---------- Nombre del participante ---------- */
+.name-form .field {
+  margin-bottom: 8px;
+}
+.name-form input {
+  font-size: 18px;
+  padding: 14px 16px;
+}
+.name-form input[aria-invalid] {
+  border-color: var(--accent);
+}
+.name-note {
+  font-size: 14px;
+  color: var(--ink-2);
+  margin: 0 0 18px;
+  max-width: 46ch;
+}
+.name-note.is-missing {
+  color: var(--accent-hover);
+  animation: nudge 0.4s var(--ease-out);
+}
+.topbar-analyst {
+  color: var(--ink-2);
+}
+
+/* ---------- Gráfico de evolución ---------- */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.chart-legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+.chart-legend i {
+  width: 14px;
+  height: 3px;
+  align-self: center;
+}
+.chart-legend b {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.chart-tip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--raised);
+  padding: 10px 12px;
+  border-radius: 3px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.chart-tip strong {
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.chart-tip span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.chart-tip i {
+  width: 10px;
+  height: 3px;
+}
+.chart-tip b {
+  margin-left: auto;
+  padding-left: 14px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.chart-empty {
+  position: absolute;
+  left: 30%;
+  right: 24px;
+  top: 38%;
+  margin: 0;
+  max-width: 34ch;
+  font-size: 14px;
+  color: var(--ink-2);
+  animation: rise 0.6s 0.5s var(--ease-out) both;
+}
+.chart .recharts-reference-line line {
+  shape-rendering: crispEdges;
+}
+
+/* ---------- Constancia ---------- */
+.cert {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  background: var(--raised);
+  padding: clamp(22px, 3vw, 40px);
+  margin-bottom: 20px;
+  border-radius: 3px;
+}
+.cert-sheet {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 297 / 210;
+  margin: 0;
+  background: var(--bg);
+  padding: 6% 9% 0;
+  overflow: hidden;
+  animation: sheet-in 0.9s var(--ease-out) both;
+}
+.cert-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2.7%;
+  background: var(--accent);
+  transform-origin: top;
+  animation: bar-in 0.7s 0.35s var(--ease-out) both;
+}
+.cert-sheet p {
+  margin: 0;
+}
+.cert-org {
+  font-size: max(11px, 1.6cqw);
+  color: var(--muted);
+}
+.cert-heading {
+  font-size: 6cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-top: 3.6cqw !important;
+  color: var(--ink);
+}
+.cert-small {
+  font-size: max(11px, 1.9cqw);
+  color: var(--ink-2);
+  margin-top: 2.8cqw !important;
+}
+.cert-name {
+  font-size: 4.6cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--accent);
+  margin-top: 1cqw !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: rise 0.6s 0.7s var(--ease-out) both;
+}
+.cert-scenario {
+  font-size: 2.7cqw;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 0.8cqw !important;
+}
+.cert-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4cqw;
+  margin: 3cqw 0 0;
+}
+.cert-boxes div {
+  background: var(--raised);
+  padding: 1.8cqw 2cqw;
+  min-height: 12cqw;
+}
+.cert-boxes dt {
+  font-size: max(10px, 1.5cqw);
+  color: var(--muted);
+}
+.cert-boxes dd {
+  margin: 0.6cqw 0 0;
+  font-size: max(11px, 2cqw);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.cert-code {
+  position: absolute;
+  right: 9%;
+  bottom: 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: max(10px, 1.4cqw);
+  color: var(--muted);
+}
+.cert-code code {
+  font-family: var(--font-mono);
+  font-size: max(12px, 2.1cqw);
+  font-weight: 700;
+  color: var(--accent);
+}
+.cert-side h2 {
+  font-size: clamp(26px, 2.4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0 0 14px;
+}
+.cert-side p {
+  color: var(--ink-2);
+  margin: 0 0 22px;
+}
+.cert-side button.primary {
+  padding: 15px 20px;
+  font-size: 16px;
+}
+@media (max-width: 1000px) {
+  .cert {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Movimiento: sutil, siempre con algo que explicar ---------- */
+.route {
+  animation: rise 0.35s var(--ease-out) both;
+}
+.statement-title span {
+  animation: rise 0.8s var(--ease-out) both;
+}
+.statement-title span:last-child {
+  animation-name: slide-left;
+  animation-delay: 0.14s;
+}
+.metric-value {
+  display: flex;
+  align-items: baseline;
+}
+.delta {
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 700;
+  margin-left: auto;
+  padding: 3px 7px;
+  border-radius: 3px;
+  letter-spacing: 0;
+  align-self: center;
+  animation: pop 0.5s 0.3s var(--ease-out) both;
+}
+.delta.is-good {
+  color: var(--ok);
+  background: var(--ok-tint);
+}
+.delta.is-bad {
+  color: var(--crit);
+  background: var(--crit-tint);
+}
+.status-comprometido:after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--crit);
+  border-radius: 3px;
+  pointer-events: none;
+  animation: alarm 2.4s ease-in-out infinite;
+}
+.asset {
+  transition:
+    border-color 0.4s,
+    background 0.4s;
+}
+.timeline li:last-child {
+  animation: rise 0.5s 0.15s var(--ease-out) both;
+}
+.timeline li:last-child time {
+  color: var(--accent-hover);
+}
+.decision-panel > * {
+  animation: rise 0.45s var(--ease-out) both;
+}
+.decision-panel > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+.decision-panel > :nth-child(3) {
+  animation-delay: 0.1s;
+}
+.decision-panel > :nth-child(n + 4) {
+  animation-delay: 0.15s;
+}
+.choice {
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.25s var(--ease-out);
+}
+.choice.selected {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+.score {
+  font-variant-numeric: tabular-nums;
+}
+@supports (animation-timeline: view()) {
+  .stage-bar li {
+    animation: rise-in linear both;
+    animation-timeline: view();
+  }
+  .stage-bar li:nth-child(1) {
+    animation-range: entry 0% entry 40%;
+  }
+  .stage-bar li:nth-child(2) {
+    animation-range: entry 4% entry 46%;
+  }
+  .stage-bar li:nth-child(3) {
+    animation-range: entry 8% entry 52%;
+  }
+  .stage-bar li:nth-child(4) {
+    animation-range: entry 12% entry 58%;
+  }
+  .stage-bar li:nth-child(5) {
+    animation-range: entry 16% entry 64%;
+  }
+  .stage-bar li:nth-child(6) {
+    animation-range: entry 20% entry 70%;
+  }
+  .stage-bar li:nth-child(7) {
+    animation-range: entry 24% entry 76%;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(6%);
+  }
+}
+@keyframes meter-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+}
+@keyframes alarm {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-1.2deg);
+  }
+}
+@keyframes bar-in {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes nudge {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,

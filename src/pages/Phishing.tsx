@@ -204,8 +204,8 @@ export default function Phishing() {
                 {answer.marked.length === 1 ? 'zona marcada' : 'zonas marcadas'}
               </p>
               <p className="muted">
-                Marcar algo que no es sospechoso resta puntos, igual que en un SOC real: las falsas alarmas
-                cuestan.
+                Criterio: 60 puntos por el veredicto y 40 repartidos entre los indicadores encontrados. Cada
+                zona marcada sin indicador descuenta 10.
               </p>
               <div className="verdict-buttons">
                 <button onClick={() => decide('legit')}>
@@ -238,14 +238,13 @@ export default function Phishing() {
                   gestiona lo que pasa cuando alguien sí la abrió.
                 </p>
                 <label className="field">
-                  <span className="field-label">
-                    Alias para la constancia <span className="muted">(opcional)</span>
-                  </span>
+                  <span className="field-label">Tu nombre para la constancia</span>
                   <input
                     maxLength={60}
                     value={alias}
+                    autoComplete="off"
                     onChange={e => setAlias(e.target.value)}
-                    placeholder="Analista 02"
+                    placeholder="Como quieres que aparezca"
                   />
                 </label>
                 <div className="actions">

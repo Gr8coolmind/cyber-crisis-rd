@@ -5,23 +5,25 @@ import { scenario } from '../../scenarios';
 import { useSimulation } from '../../store/simulationStore';
 import { optionsFor } from '../../engine/simulationEngine';
 import { Panel, Badge } from '../ui/Primitives';
+import { firstName } from '../../utils/name';
 export function DecisionPanel() {
   const { session, act } = useSimulation();
   const [selected, setSelected] = useState('');
   const [reason, setReason] = useState('');
   const [confirm, setConfirm] = useState(false);
   if (!session) return null;
+  const name = firstName(session.alias);
   const state = session.current,
     node = scenario.situations.find(n => n.id === state.situation);
   if (!node)
     return (
-      <Panel title="Ejercicio finalizado">
+      <Panel title="Ejercicio finalizado" className="decision-panel is-done">
         <p>
-          Las siete decisiones quedaron registradas. Revisa el resultado y contrasta tus decisiones con
-          alternativas.
+          {name ? `${name}, las` : 'Las'} siete decisiones quedaron registradas. Revisa el desenlace, descarga
+          tu constancia y contrasta tus decisiones con las alternativas.
         </p>
         <Link to="/informe" className="button primary">
-          Ver evaluación e informe <ArrowRight size={16} />
+          Ver desenlace y constancia <ArrowRight size={16} />
         </Link>
       </Panel>
     );
@@ -50,7 +52,7 @@ export function DecisionPanel() {
         </details>
       )}
       <fieldset disabled={confirm}>
-        <legend>Selecciona una intervención</legend>
+        <legend>{name ? `¿Qué haces, ${name}?` : 'Selecciona una intervención'}</legend>
         <div className="choices">
           {choices.map(({ option: o, enabled }) => (
             <label

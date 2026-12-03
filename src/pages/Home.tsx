@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { scenario } from '../scenarios';
@@ -24,12 +24,23 @@ const stages = [
 
 export default function Home() {
   const { session, start } = useSimulation();
-  const [alias, setAlias] = useState('');
+  const [name, setName] = useState(session?.alias ?? '');
   const [confirm, setConfirm] = useState(false);
+  const [missing, setMissing] = useState(false);
+  const field = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const begin = () => {
-    start(alias);
+    start(name);
     navigate('/soc');
+  };
+  const request = () => {
+    if (name.trim().length < 2) {
+      setMissing(true);
+      field.current?.focus();
+      return;
+    }
+    if (session) setConfirm(true);
+    else begin();
   };
   return (
     <div className="home">
@@ -44,27 +55,46 @@ export default function Home() {
             incompleta. Investiga, decide y defiende cada paso.
           </p>
           <div className="statement-action">
-            <label className="field">
-              <span className="field-label">
-                Tu alias <span className="muted">(opcional, sin datos personales)</span>
-              </span>
-              <input
-                maxLength={60}
-                value={alias}
-                onChange={e => setAlias(e.target.value)}
-                placeholder="Analista 02"
-              />
-            </label>
-            <div className="actions">
-              <button className="primary" onClick={() => (session ? setConfirm(true) : begin())}>
-                Iniciar simulación <ArrowRight size={18} />
-              </button>
-              {session && (
-                <Link className="button" to="/soc">
-                  Continuar · {session.current.decisions} de 7
-                </Link>
-              )}
-            </div>
+            <form
+              className="name-form"
+              onSubmit={e => {
+                e.preventDefault();
+                request();
+              }}
+            >
+              <label className="field">
+                <span className="field-label">¿Cómo te llamas?</span>
+                <input
+                  id="participant-name"
+                  ref={field}
+                  maxLength={40}
+                  value={name}
+                  autoComplete="off"
+                  aria-describedby="name-note"
+                  aria-invalid={missing || undefined}
+                  onChange={e => {
+                    setName(e.target.value);
+                    setMissing(false);
+                  }}
+                  placeholder="Tu nombre"
+                />
+              </label>
+              <p id="name-note" className={`name-note ${missing ? 'is-missing' : ''}`}>
+                {missing
+                  ? 'Escribe tu nombre para empezar: con él te hablamos durante el incidente.'
+                  : 'Solo para hablarte durante el incidente y ponerlo en tu constancia. No es un registro: se queda en este navegador.'}
+              </p>
+              <div className="actions">
+                <button className="primary" type="submit">
+                  Iniciar simulación <ArrowRight size={18} />
+                </button>
+                {session && (
+                  <Link className="button" to="/soc">
+                    Continuar · {session.current.decisions} de 7
+                  </Link>
+                )}
+              </div>
+            </form>
             {confirm && (
               <div className="confirmation" role="alert">
                 <p>

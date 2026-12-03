@@ -1,77 +1,12 @@
 import { jsPDF } from 'jspdf';
-import type { Scenario, Session } from '../types';
-import { evaluate } from '../engine/scoringEngine';
-import { emails } from '../scenarios/phishing';
-import type { PhishingResult } from '../engine/phishingEngine';
-import { summarize } from '../engine/phishingEngine';
+import { issuedDate, type CertificateData } from './certificateData';
 
-/** Lo que imprime una constancia, sea cual sea el escenario. */
-export interface CertificateData {
-  alias: string;
-  scenario: string;
-  result: string;
-  score: string;
-  detail: string;
-  issuedAt: Date;
-  code: string;
-}
-
-/**
- * Código de verificación determinista (FNV-1a de 32 bits, dos pasadas).
- * La misma ruta produce siempre el mismo código: sirve para que un docente
- * reproduzca la sesión y compruebe la constancia. No es una firma criptográfica.
- */
-export function certificateCode(parts: string[]): string {
-  const hash = (input: string, seed: number) => {
-    let h = seed >>> 0;
-    for (let i = 0; i < input.length; i++) {
-      h ^= input.charCodeAt(i);
-      h = Math.imul(h, 0x01000193) >>> 0;
-    }
-    return h.toString(36).toUpperCase().padStart(7, '0').slice(-4);
-  };
-  const joined = parts.join('|');
-  return `CCRD-${hash(joined, 0x811c9dc5)}-${hash(joined, 0x2f9be6d1)}`;
-}
-
-export function ransomwareCertificate(s: Scenario, session: Session, issuedAt = new Date()): CertificateData {
-  const result = evaluate(s, session);
-  return {
-    alias: session.alias,
-    scenario: `Ransomware en Finanzas · ${s.metadata.incident}`,
-    result: result.title,
-    score: `${result.score.toFixed(1)} / 100`,
-    detail: `Siete decisiones registradas. Propagación ${session.current.metrics.propagation}, impacto ${session.current.metrics.impact}, preservación ${session.current.metrics.evidence}.`,
-    issuedAt,
-    code: certificateCode([
-      s.metadata.id,
-      s.metadata.version,
-      session.alias,
-      ...session.history.map(d => d.optionId),
-    ]),
-  };
-}
-
-export function phishingCertificate(
-  alias: string,
-  answers: { id: string; verdict: string; marked: string[]; result: PhishingResult }[],
-  issuedAt = new Date(),
-): CertificateData {
-  const summary = summarize(answers.map(a => a.result));
-  return {
-    alias,
-    scenario: 'Laboratorio de phishing · bandeja de Finanzas',
-    result: `${summary.correct} de ${emails.length} correos clasificados correctamente`,
-    score: `${summary.average} / 100`,
-    detail: 'Análisis de remitentes, enlaces, adjuntos y encabezados SPF, DKIM y DMARC.',
-    issuedAt,
-    code: certificateCode([
-      'phishing',
-      alias,
-      ...answers.map(a => `${a.id}:${a.verdict}:${[...a.marked].sort().join(',')}`),
-    ]),
-  };
-}
+export {
+  certificateCode,
+  ransomwareCertificate,
+  phishingCertificate,
+  type CertificateData,
+} from './certificateData';
 
 /** Constancia apaisada A4 en la paleta de la aplicación: grafito y naranja de seguridad. */
 export function createCertificate(data: CertificateData) {
@@ -110,7 +45,7 @@ export function createCertificate(data: CertificateData) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(30);
   doc.setTextColor(255, 74, 31);
-  doc.text(clean(data.alias.trim() || 'Participante anónimo'), left, 90, { maxWidth: W - left * 2 });
+  doc.text(clean(data.alias.trim() || 'Participante'), left, 90, { maxWidth: W - left * 2 });
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(13);
@@ -125,7 +60,7 @@ export function createCertificate(data: CertificateData) {
   const cols: [string, string][] = [
     ['Resultado', data.result],
     ['Puntuación', data.score],
-    ['Fecha', data.issuedAt.toLocaleDateString('es-DO', { day: 'numeric', month: 'long', year: 'numeric' })],
+    ['Fecha', issuedDate(data.issuedAt)],
   ];
   const colW = (W - left * 2) / 3;
   cols.forEach(([label, value], i) => {

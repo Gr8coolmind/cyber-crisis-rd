@@ -123,6 +123,12 @@ export function Layout() {
             <span className="topbar-title">Entorno simulado</span>
             <span className="topbar-separator">/</span>
             <span className="topbar-incident">INC-2026-001</span>
+            {session?.alias && (
+              <span className="topbar-analyst">
+                <span className="topbar-separator">/</span>
+                De turno: {session.alias}
+              </span>
+            )}
           </div>
           <div className="topbar-right">
             <span className="clock">
@@ -164,7 +170,9 @@ export function Layout() {
               </button>
             </div>
           )}
-          <Outlet />
+          <div className="route" key={location.pathname}>
+            <Outlet />
+          </div>
         </main>
         <footer>
           Cyber Crisis RD <span>PUCMM · Ciberinteligencia · Grupo 2</span>

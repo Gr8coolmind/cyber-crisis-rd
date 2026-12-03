@@ -12,7 +12,7 @@ export default function Simulation() {
         title="Cada intervención deja una huella"
         description="Investiga, decide y registra tu justificación. El reloj es narrativo; no hay penalización por leer."
       />
-      <Metrics state={session.current} />
+      <Metrics state={session.current} previous={session.history.at(-1)?.before} />
       <div className="two-grid">
         <DecisionPanel key={session.current.situation} />
         <Timeline session={session} />

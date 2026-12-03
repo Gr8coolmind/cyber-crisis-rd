@@ -1,18 +1,28 @@
-import { useState } from 'react';
-import { Download, ArrowRight, Award } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Download, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { scenario } from '../scenarios';
 import { useSimulation } from '../store/simulationStore';
 import { evaluate } from '../engine/scoringEngine';
 import { EmptySession, PageHeading, Panel, Badge } from '../components/ui/Primitives';
 import { EvolutionChart } from '../components/soc/EvolutionChart';
+import { CertificateCard } from '../components/certificate/CertificateCard';
+import { ransomwareCertificate } from '../services/certificateData';
+import { useCountUp } from '../hooks/useCountUp';
+import { firstName } from '../utils/name';
 export default function Results() {
   const session = useSimulation(s => s.session);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  if (!session) return <EmptySession />;
-  const result = evaluate(scenario, session),
-    done = session.current.status === 'finalizado';
+  const result = useMemo(() => (session ? evaluate(scenario, session) : null), [session]);
+  const certificate = useMemo(
+    () => (session?.current.status === 'finalizado' ? ransomwareCertificate(scenario, session) : null),
+    [session],
+  );
+  const score = useCountUp(result?.score ?? 0, { from: 0, duration: 1100 });
+  if (!session || !result) return <EmptySession />;
+  const done = session.current.status === 'finalizado',
+    name = firstName(session.alias);
   async function download() {
     if (!session) return;
     setBusy(true);
@@ -26,20 +36,16 @@ export default function Results() {
       setBusy(false);
     }
   }
-  async function downloadCertificate() {
-    if (!session) return;
-    setError('');
-    try {
-      const c = await import('../services/certificate');
-      c.downloadCertificate(c.ransomwareCertificate(scenario, session), 'Constancia-Cyber-Crisis-RD.pdf');
-    } catch {
-      setError('No se pudo generar la constancia. Vuelve a intentarlo.');
-    }
-  }
   return (
     <>
       <PageHeading
-        title={done ? 'El resultado de tus decisiones' : 'Informe provisional'}
+        title={
+          done
+            ? name
+              ? `${name}, este es tu desenlace`
+              : 'El resultado de tus decisiones'
+            : 'Informe provisional'
+        }
         description={
           done
             ? 'Evaluación derivada de la ruta registrada.'
@@ -47,11 +53,6 @@ export default function Results() {
         }
         action={
           <div className="actions">
-            {done && (
-              <button className="primary" onClick={downloadCertificate}>
-                <Award size={17} /> Descargar constancia
-              </button>
-            )}
             <button onClick={download} disabled={busy}>
               <Download size={17} />
               {busy ? 'Generando…' : 'Informe PDF'}
@@ -66,7 +67,7 @@ export default function Results() {
       )}
       <Panel className="result-hero">
         <div className="score">
-          {result.score.toFixed(1)}
+          {score.toFixed(1)}
           <span>/100</span>
         </div>
         <div>
@@ -85,6 +86,7 @@ export default function Results() {
           )}
         </div>
       </Panel>
+      {certificate && <CertificateCard data={certificate} file="Constancia-Cyber-Crisis-RD.pdf" />}
       <div className="two-grid">
         <Panel title="Comparación de estados">
           <table>
