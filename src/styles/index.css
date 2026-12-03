@@ -212,6 +212,11 @@ time {
   display: flex;
   flex-direction: column;
   padding: 28px 16px 16px;
+  /* En pantallas bajas o con zoom del navegador, el menú se desplaza por sí mismo. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
 }
 .brand {
   display: flex;
@@ -2582,4 +2587,29 @@ html[data-present] main {
   padding: 12px 14px;
   margin: 0 0 16px;
   max-width: 820px;
+}
+/* Ventanas bajas: el menú se compacta para que quepa entero. */
+@media (max-height: 860px) and (min-width: 901px) {
+  .sidebar {
+    padding-top: 18px;
+  }
+  .brand {
+    margin-bottom: 20px;
+  }
+  .sidebar-label {
+    padding-bottom: 6px;
+  }
+  .sidebar nav {
+    gap: 2px;
+  }
+  .sidebar nav a {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .sidebar-bottom {
+    padding-top: 12px;
+  }
+  .sidebar-bottom p {
+    margin: 8px 10px;
+  }
 }
