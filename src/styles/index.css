@@ -151,7 +151,7 @@ p {
 h1 {
   font-size: clamp(34px, 3.4vw, 52px);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   line-height: 0.98;
   margin-bottom: 14px;
 }
@@ -1137,7 +1137,7 @@ dialog::backdrop {
   flex-direction: column;
   font-size: clamp(52px, 7.6vw, 136px);
   font-weight: 800;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   line-height: 0.88;
   margin: 0;
 }
@@ -1259,7 +1259,7 @@ dialog::backdrop {
 .stages h2 {
   font-size: clamp(36px, 4.6vw, 80px);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   line-height: 0.95;
   margin-bottom: 48px;
 }
@@ -1803,7 +1803,7 @@ button.response:hover {
 .phish-end-head h2 {
   font-size: clamp(30px, 3vw, 48px);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   line-height: 1;
   margin: 0 0 8px;
 }
@@ -2671,5 +2671,12 @@ html[data-present] main {
     position: static;
     align-items: flex-start;
     margin-top: 16px !important;
+  }
+}
+/* En teléfonos el titular de portada cabe en dos líneas, una por frase. */
+@media (max-width: 600px) {
+  .statement-title {
+    font-size: clamp(26px, 8.2vw, 52px);
+    line-height: 0.95;
   }
 }
