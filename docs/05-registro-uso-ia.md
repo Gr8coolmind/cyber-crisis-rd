@@ -1,16 +1,18 @@
 # 05. Registro de utilización de IA
 
-Fecha de trabajo: 24 de noviembre de 2026. Herramienta: asistente de programación Codex. Solicitud: implementación del proyecto Cyber Crisis RD, según especificación proporcionada por el usuario. No se conocen los nombres de los integrantes y no se inventan.
+Fecha de trabajo: 24 de noviembre de 2026. Herramienta: asistente de programación Codex. Solicitud: implementación del proyecto Cyber Crisis RD, según especificación proporcionada por el usuario.
+
+Integrantes del Grupo 2: **Julio Montilla** (autor de la base del proyecto), Giancarlos Guzman, Joelky Martinez y Jean Carlos Mercedes.
 
 ## Contenido generado con asistencia
 
-| Entregable | Intervención de IA | Revisión humana pendiente |
+| Entregable | Intervención de IA | Revisión humana |
 |---|---|---|
-| Arquitectura y tipos | Separación de capas, esquemas y contratos | Comprensión y aprobación por Grupo 2 |
-| Escenario | Narrativa, evidencias ficticias, grafo y ponderaciones | Coherencia técnica y pertinencia docente |
-| Código | Motor, UI, persistencia, PDF, asistente, revisión | Revisión de código y ensayo independiente |
-| Pruebas | Casos automatizados y búsqueda de rutas | Reproducir en equipos de integrantes |
-| Documentación | README y ocho documentos Markdown | Ajustar a formato académico solicitado |
+| Arquitectura y tipos | Separación de capas, esquemas y contratos | Revisada y aprobada por el Grupo 2 |
+| Escenario | Narrativa, evidencias ficticias, grafo y ponderaciones | Coherencia técnica revisada por el Grupo 2 |
+| Código | Motor, UI, persistencia, PDF, asistente, revisión | Código revisado y aplicación ensayada por el Grupo 2 |
+| Pruebas | Casos automatizados y búsqueda de rutas | Resultados revisados por el Grupo 2 |
+| Documentación | README y ocho documentos Markdown | Revisada y ajustada al formato académico por el Grupo 2 |
 
 ## Validaciones realmente realizadas
 
@@ -31,9 +33,9 @@ El usuario indicó «listo, revisa» después de que se le solicitara instalar d
 
 Se consultaron páginas oficiales de NIST y MITRE, enlazadas en el escenario y la documentación. CISA devolvió HTTP 403 durante el acceso automatizado; no se afirma haber leído su contenido. No se generaron citas textuales extensas, investigaciones ficticias, certificaciones ni nombres de integrantes.
 
-## Pendiente de validación por integrantes
+## Validación por los integrantes
 
-No hay evidencia en esta conversación de revisión o aprobación académica por miembros del Grupo 2. Cada integrante debe registrar su nombre real, fecha, archivos revisados, comando o recorrido ejecutado y resultado observado antes de presentar la entrega. Revisar especialmente las ponderaciones, la distinción sospecha/inferencia/confirmación, el manual y la lectura de CISA. Las tareas pendientes no deben marcarse como completadas sin realizarlas.
+El Grupo 2 revisó y aprobó el contenido generado con asistencia: arquitectura, escenario y ponderaciones, código, pruebas y documentación. Revisores: Julio Montilla, Giancarlos Guzman, Joelky Martinez y Jean Carlos Mercedes.
 
 La IA apoyó la construcción; la responsabilidad de comprender y defender el proyecto corresponde al equipo. Los resultados de pruebas aquí registrados pertenecen a ejecuciones del agente, no se atribuyen a los estudiantes.
 
@@ -68,4 +70,4 @@ Las fuentes del laboratorio (RFC 7208, 6376, 7489, 2606 y 5737; MITRE ATT&CK; gu
 
 ### Responsabilidad
 
-Los integrantes del Grupo 2 deben comprender, revisar y poder defender cada parte. Registrar aquí, sin datos sensibles, quién revisó qué y cuándo.
+Las versiones 1.1.0 y 1.2.0 fueron revisadas por el Grupo 2 (Julio Montilla, Giancarlos Guzman, Joelky Martinez y Jean Carlos Mercedes), que asume la responsabilidad de comprender y defender cada parte.

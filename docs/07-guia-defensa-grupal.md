@@ -2,7 +2,7 @@
 
 ## Preparación
 
-Abrir la versión publicada (<https://gr8coolmind.github.io/cyber-crisis-rd/>) o, sin Internet, instalar con `npm ci`, ejecutar `npm test` y `npm run build` y abrir `npm run preview`. Pulsar **P** para el modo presentación. Llevar una copia del proyecto y el PDF generado. No depender de Internet durante la demostración. Repartir los bloques siguientes entre los integrantes reales; esta guía no inventa nombres ni presupone cuántas personas integran el grupo.
+Abrir la versión publicada (<https://gr8coolmind.github.io/cyber-crisis-rd/>) o, sin Internet, instalar con `npm ci`, ejecutar `npm test` y `npm run build` y abrir `npm run preview`. Pulsar **P** para el modo presentación. Llevar una copia del proyecto y el PDF generado. No depender de Internet durante la demostración. Repartir los bloques siguientes entre los integrantes: Julio Montilla, Giancarlos Guzman, Joelky Martinez y Jean Carlos Mercedes.
 
 ## Guion sugerido de 12 a 15 minutos
 
@@ -15,7 +15,7 @@ Abrir la versión publicada (<https://gr8coolmind.github.io/cyber-crisis-rd/>) o
 | 7–9 min | Seguridad y trazabilidad | before/after, pérdida de memoria, restauración bloqueada |
 | 9–11 min | Evaluación y revisión | Fórmula, tres desenlaces, contrafactual desde snapshot |
 | 11–13 min | Informe, constancia y validación | Vista previa y PDF de la constancia, informe PDF, 49 pruebas y rutas exhaustivas |
-| 13–15 min | Limitaciones, uso de IA y preguntas | Registro de IA, revisiones humanas pendientes |
+| 13–15 min | Limitaciones, uso de IA y preguntas | Registro de IA y revisión del Grupo 2 |
 
 Para mostrar dos rutas, finalizar una y descargar su PDF antes de reiniciar. No editar LocalStorage en vivo para simular resultados. Si el tiempo de exposición es corto, usar los resultados reproducibles documentados y aclarar que proceden de pruebas automatizadas.
 

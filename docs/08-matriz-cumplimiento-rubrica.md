@@ -10,7 +10,7 @@ Esta matriz vincula requisitos con implementación verificable. Los puntos son l
 | SOC, evidencias y consecuencias | 20 | Indicadores, topología, cronología, curvas reales, doce evidencias y MITRE | `Dashboard.tsx`, componentes SOC, `ransomware.json`, prueba UI de aislamiento |
 | Evaluación e informe PDF | 10 | Fórmula, prioridad crítica, fortalezas/riesgos, jsPDF/AutoTable paginado | `scoringEngine.ts`, `pdfGenerator.ts`, `report.test.ts`, PDF renderizado |
 | Seguridad, pruebas y UX | 10 | Validación, almacenamiento versionado, prevención de duplicados, renderizado seguro, controles accesibles | `persistence.ts`, `store.test.ts`, revisión Chrome; no auditoría WCAG formal |
-| Documentación y defensa | 10 | README, ocho documentos, Mermaid, instrucciones, uso de IA y guion | `docs/`, revisión/ensayo humano pendientes |
+| Documentación y defensa | 10 | README, ocho documentos, Mermaid, instrucciones, uso de IA y guion | `docs/`, revisados por el Grupo 2 |
 | **Total posible** | **100** | Implementación trazable | Calificación corresponde al evaluador |
 
 ## Requisitos transversales
